@@ -25,6 +25,7 @@ in
         enabled = true;
         size = "10Gi";
       };
+      initChownData.enabled = false;
       admin.existingSecret = "grafana-admin";
       datasources."datasources.yaml" = {
         apiVersion = 1;
