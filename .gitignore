@@ -11,3 +11,4 @@ tf/config.tf.json
 tf/.terraform
 tf/terraform.tfstate
 tf/terraform.tfstate.backup
+wg-patch.yaml

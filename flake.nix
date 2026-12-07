@@ -35,7 +35,7 @@
           immich = render ./k8s/immich.nix;
           netbird = render ./k8s/netbird.nix;
           caddy = render ./k8s/caddy.nix;
-          wg-relay = render ./k8s/wg-relay.nix;
+          envoy-gateway = render ./k8s/envoy-gateway.nix;
           netbird-tf = terranix.lib.terranixConfiguration {
             inherit pkgs;
             modules = [ ./tf/netbird.nix ];

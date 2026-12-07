@@ -17,10 +17,11 @@ talosctl get disks --insecure --nodes $NODE_IP
 # secretの生成
 talosctl gen secrets -o secrets.yaml
 
-talosctl gen config my-cluster https://$NODE_IP:6443 --with-secrets secrets.yaml --install-disk /dev/sda --config-patch patch.yaml
+talosctl gen config my-cluster https://$NODE_IP:6443 --with-secrets secrets.yaml --install-disk /dev/sda --config-patch-control-plane @patch.yaml --config-patch @wg-patch.yaml
 
 talosctl apply-config --insecure --nodes $NODE_IP --file controlplane.yaml
 rm controlplane.yaml worker.yaml
+export TALOSCONFIG="./talosconfig"
 
 talosctl config endpoints $NODE_IP
 talosctl config nodes $NODE_IP
@@ -49,15 +50,16 @@ kubectl -n netbird create secret generic netbird-mgmt-api-key --from-literal=NB_
 ```
 
 ```bash
-kubectl apply -f out/<service>
+kubectl apply --server-side -f out/<service>
 ```
 
 ## Talos 設定の変更 (2回目以降)
 
 ```bash
-talosctl gen config my-cluster https://$NODE_IP:6443 --with-secrets secrets.yaml --install-disk /dev/sda --config-patch patch.yaml --output-types controlplane -o controlplane.yaml --force
+talosctl gen config my-cluster https://$NODE_IP:6443 --with-secrets secrets.yaml --install-disk /dev/sda --config-patch-control-plane @patch.yaml --config-patch @wg-patch.yaml
+talosctl config endpoints $NODE_IP
+talosctl config nodes $NODE_IP
 talosctl apply-config --nodes $NODE_IP --file controlplane.yaml
-rm controlplane.yaml
 ```
 
 ## 各種configの取得
@@ -121,34 +123,30 @@ pkをwg-relay/group_vars/all.ymlのwg_cluster_public_keyに書く
 cd wg-relay
 sh update.sh
 ```
-最後に表示されるserver_pkとVMのIPをk8s/wg-relay.nixのrelayPublicKey, relayEndpointに書く
 
-秘密鍵をSecretに入れる
-
-```bash
-./build.sh
-kubectl apply -f out/infra.yaml
-kubectl -n relay create secret generic wg-relay --from-file=privatekey=wg-privatekey
-```
-
-適用
+Talos終端側
 
 ```bash
-kubectl apply -f out/caddy.yaml
-kubectl apply -f out/wg-relay.yaml
+cp wg-patch.example.yaml wg-patch.yaml
 ```
+
+- `privateKey`: wg-privatekeyの中身
+- `peers[0].publicKey`: update.shの最後に表示されるserver_pk
+- `peers[0].endpoint`: VMのIPとポート
 
 ### 公開するサービスを増やす
 
-```nix
-publish = [
-  { name = "caddy"; port = 80; protocol = "tcp"; target = "caddy.web.svc.cluster.local:80"; }
-];
-```
+k8s/envoy-gateway.nixにルートを追記
 
-```bash
-./build.sh
-kubectl apply -f out/wg-relay.yaml
+```nix
+kubernetes.resources.httproutes.<name> = {
+  metadata.namespace = "web";
+  spec = {
+    parentRefs = [ { name = "public"; sectionName = "http"; } ];
+    hostnames = [ "example.maril.blue" ];
+    rules = [ { backendRefs = [ { name = "<service>"; port = 80; } ]; } ];
+  };
+};
 ```
 
 ## アクセスできるサービス

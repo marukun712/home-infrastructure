@@ -1,0 +1,21 @@
+apiVersion: v1alpha1
+kind: LinkConfig
+name: enp4s0
+addresses:
+  - address: 192.168.20.10/24
+routes:
+  - gateway: 192.168.20.1
+---
+apiVersion: v1alpha1
+kind: WireguardConfig
+name: wg0
+privateKey: PUT_CLUSTER_PRIVATE_KEY_HERE
+mtu: 1280
+addresses:
+  - address: 10.10.0.2/24
+peers:
+  - publicKey: S6EOBw/TUwuK1zEswS7ovh8t4GENfHAeRRJN/zP3u2g=
+    endpoint: 160.236.116.21:51820
+    persistentKeepaliveInterval: 25s
+    allowedIPs:
+      - 10.10.0.0/24
