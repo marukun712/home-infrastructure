@@ -7,6 +7,21 @@
   kubenix.project = "my-cluster";
   kubernetes.version = "1.37";
 
+  kubernetes.customTypes = [
+    {
+      group = "gateway.networking.k8s.io";
+      version = "v1";
+      kind = "HTTPRoute";
+      attrName = "httproutes";
+    }
+    {
+      group = "gateway.networking.k8s.io";
+      version = "v1";
+      kind = "TLSRoute";
+      attrName = "tlsroutes";
+    }
+  ];
+
   kubernetes.resources.configMaps.caddy = {
     metadata.namespace = "web";
     data = {
@@ -115,6 +130,52 @@
           name = "https";
           port = 443;
           targetPort = 443;
+        }
+      ];
+    };
+  };
+
+  kubernetes.resources.httproutes.caddy = {
+    metadata.namespace = "web";
+    spec = {
+      parentRefs = [
+        {
+          name = "public";
+          sectionName = "http";
+        }
+      ];
+      hostnames = [ "syakechan.maril.blue" ];
+      rules = [
+        {
+          backendRefs = [
+            {
+              name = "caddy";
+              port = 80;
+            }
+          ];
+        }
+      ];
+    };
+  };
+
+  kubernetes.resources.tlsroutes.caddy = {
+    metadata.namespace = "web";
+    spec = {
+      parentRefs = [
+        {
+          name = "public";
+          sectionName = "tls";
+        }
+      ];
+      hostnames = [ "syakechan.maril.blue" ];
+      rules = [
+        {
+          backendRefs = [
+            {
+              name = "caddy";
+              port = 443;
+            }
+          ];
         }
       ];
     };

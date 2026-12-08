@@ -16,6 +16,17 @@ in
   kubenix.project = "my-cluster";
   kubernetes.version = "1.37";
 
+  kubernetes.resources.namespaces.immich = { };
+
+  kubernetes.customTypes = [
+    {
+      group = "netbird.io";
+      version = "v1alpha1";
+      kind = "NetworkResource";
+      attrName = "networkresources";
+    }
+  ];
+
   kubernetes.resources.persistentVolumeClaims.immich-library = {
     metadata.namespace = "immich";
     spec = {
@@ -130,6 +141,18 @@ in
           };
         };
       };
+    };
+  };
+
+  kubernetes.resources.networkresources.immich-server = {
+    metadata.namespace = "immich";
+    spec = {
+      networkRouterRef = {
+        name = "cluster";
+        namespace = "netbird";
+      };
+      serviceRef.name = "immich-server";
+      groups = [ { name = "kubernetes-services"; } ];
     };
   };
 }

@@ -16,6 +16,15 @@ in
   kubenix.project = "my-cluster";
   kubernetes.version = "1.37";
 
+  kubernetes.customTypes = [
+    {
+      group = "netbird.io";
+      version = "v1alpha1";
+      kind = "NetworkResource";
+      attrName = "networkresources";
+    }
+  ];
+
   kubernetes.helm.releases.grafana = {
     chart = grafanaChart;
     namespace = "monitoring";
@@ -39,6 +48,18 @@ in
           }
         ];
       };
+    };
+  };
+
+  kubernetes.resources.networkresources.grafana = {
+    metadata.namespace = "monitoring";
+    spec = {
+      networkRouterRef = {
+        name = "cluster";
+        namespace = "netbird";
+      };
+      serviceRef.name = "grafana";
+      groups = [ { name = "kubernetes-services"; } ];
     };
   };
 }

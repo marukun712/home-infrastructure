@@ -16,6 +16,12 @@ in
   kubenix.project = "my-cluster";
   kubernetes.version = "1.37";
 
+  kubernetes.resources.namespaces.netbird.metadata.labels = {
+    "pod-security.kubernetes.io/enforce" = "privileged";
+    "pod-security.kubernetes.io/audit" = "privileged";
+    "pod-security.kubernetes.io/warn" = "privileged";
+  };
+
   kubernetes.customTypes = [
     {
       group = "cert-manager.io";
@@ -62,42 +68,6 @@ in
     spec = {
       dnsZoneRef.name = "syakechan.internal";
       workloadOverride.replicas = 1;
-    };
-  };
-
-  kubernetes.resources.networkresources.grafana = {
-    metadata.namespace = "monitoring";
-    spec = {
-      networkRouterRef = {
-        name = "cluster";
-        namespace = "netbird";
-      };
-      serviceRef.name = "grafana";
-      groups = [ { name = "kubernetes-services"; } ];
-    };
-  };
-
-  kubernetes.resources.networkresources.prometheus-server = {
-    metadata.namespace = "monitoring";
-    spec = {
-      networkRouterRef = {
-        name = "cluster";
-        namespace = "netbird";
-      };
-      serviceRef.name = "prometheus-server";
-      groups = [ { name = "kubernetes-services"; } ];
-    };
-  };
-
-  kubernetes.resources.networkresources.immich-server = {
-    metadata.namespace = "immich";
-    spec = {
-      networkRouterRef = {
-        name = "cluster";
-        namespace = "netbird";
-      };
-      serviceRef.name = "immich-server";
-      groups = [ { name = "kubernetes-services"; } ];
     };
   };
 

@@ -16,6 +16,8 @@ in
   kubenix.project = "my-cluster";
   kubernetes.version = "1.37";
 
+  kubernetes.resources.namespaces.envoy-gateway-system = { };
+
   kubernetes.customTypes = [
     {
       group = "gateway.networking.k8s.io";
@@ -28,18 +30,6 @@ in
       version = "v1";
       kind = "Gateway";
       attrName = "gateways";
-    }
-    {
-      group = "gateway.networking.k8s.io";
-      version = "v1";
-      kind = "HTTPRoute";
-      attrName = "httproutes";
-    }
-    {
-      group = "gateway.networking.k8s.io";
-      version = "v1";
-      kind = "TLSRoute";
-      attrName = "tlsroutes";
     }
     {
       group = "gateway.envoyproxy.io";
@@ -106,52 +96,6 @@ in
           protocol = "TLS";
           port = 443;
           tls.mode = "Passthrough";
-        }
-      ];
-    };
-  };
-
-  kubernetes.resources.httproutes.caddy = {
-    metadata.namespace = "web";
-    spec = {
-      parentRefs = [
-        {
-          name = "public";
-          sectionName = "http";
-        }
-      ];
-      hostnames = [ "syakechan.maril.blue" ];
-      rules = [
-        {
-          backendRefs = [
-            {
-              name = "caddy";
-              port = 80;
-            }
-          ];
-        }
-      ];
-    };
-  };
-
-  kubernetes.resources.tlsroutes.caddy = {
-    metadata.namespace = "web";
-    spec = {
-      parentRefs = [
-        {
-          name = "public";
-          sectionName = "tls";
-        }
-      ];
-      hostnames = [ "syakechan.maril.blue" ];
-      rules = [
-        {
-          backendRefs = [
-            {
-              name = "caddy";
-              port = 443;
-            }
-          ];
         }
       ];
     };

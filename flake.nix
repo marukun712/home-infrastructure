@@ -36,6 +36,7 @@
           netbird = render ./k8s/netbird.nix;
           caddy = render ./k8s/caddy.nix;
           envoy-gateway = render ./k8s/envoy-gateway.nix;
+          mikopbx = render ./k8s/mikopbx.nix;
           netbird-tf = terranix.lib.terranixConfiguration {
             inherit pkgs;
             modules = [ ./tf/netbird.nix ];

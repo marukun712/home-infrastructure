@@ -112,13 +112,21 @@ wg-relay/inventory.iniにVMのipを入れる
 160.236.116.21 ansible_user=mni-user
 ```
 
-転送するポートはwg-relay/group_vars/all.ymlのwg_forwardsで指定する。クラスタ側のEnvoyはNodePort (80 -> 30080, 443 -> 30443) で受ける
+転送するポートはwg-relay/group_vars/all.ymlのwg_forwardsで指定する。クラスタ側のEnvoyはNodePortで受ける
 
 ```yaml
 wg_forwards:
   - protocol: tcp
     port: 80
     target_port: 30080
+```
+
+target_portを省略すると宛先ポートを変えずに転送する。start:endと書くと範囲指定も可能
+
+```yaml
+wg_forwards:
+  - protocol: udp
+    port: "10000:10800"
 ```
 
 クラスタ用の鍵生成
@@ -145,9 +153,14 @@ cp wg-patch.example.yaml wg-patch.yaml
 
 ### 公開するサービスを増やす
 
-k8s/envoy-gateway.nixにルートを追記
+publicサービスを増やすときはそのサービスのファイルにHTTPRouteとTLSRouteを追加する
 
 ```nix
+kubernetes.customTypes = [
+  { group = "gateway.networking.k8s.io"; version = "v1"; kind = "HTTPRoute"; attrName = "httproutes"; }
+  { group = "gateway.networking.k8s.io"; version = "v1"; kind = "TLSRoute"; attrName = "tlsroutes"; }
+];
+
 kubernetes.resources.httproutes.<name> = {
   metadata.namespace = "web";
   spec = {
@@ -156,7 +169,18 @@ kubernetes.resources.httproutes.<name> = {
     rules = [ { backendRefs = [ { name = "<service>"; port = 80; } ]; } ];
   };
 };
+
+kubernetes.resources.tlsroutes.<name> = {
+  metadata.namespace = "web";
+  spec = {
+    parentRefs = [ { name = "public"; sectionName = "tls"; } ];
+    hostnames = [ "example.maril.blue" ];
+    rules = [ { backendRefs = [ { name = "<service>"; port = 443; } ]; } ];
+  };
+};
 ```
+
+TLS終端はサービス側
 
 ## アクセスできるサービス
 
@@ -167,8 +191,24 @@ kubernetes.resources.httproutes.<name> = {
 | Immich           | http://immich-server.immich.syakechan.internal:2283    | immich-server     | immich     |
 | Kubernetes API   | https://kubernetes.default.syakechan.internal          | kubernetes        | default    |
 | NetBird 管理画面 | https://netbird.maril.blue                             | -                 | -          |
+| MikoPBX          | http://mikopbx.mikopbx.syakechan.internal:8080         | mikopbx           | mikopbx    |
 
-公開するサービスを増やすときはk8s/netbird.nixにNetworkResourceを追加する
+NetBird公開を増やすときはそのサービスのファイルにNetworkResourceを追加する
+
+```nix
+kubernetes.customTypes = [
+  { group = "netbird.io"; version = "v1alpha1"; kind = "NetworkResource"; attrName = "networkresources"; }
+];
+
+kubernetes.resources.networkresources.<name> = {
+  metadata.namespace = "<namespace>";
+  spec = {
+    networkRouterRef = { name = "cluster"; namespace = "netbird"; };
+    serviceRef.name = "<service>";
+    groups = [ { name = "kubernetes-services"; } ];
+  };
+};
+```
 
 ### kubectlの設定
 
