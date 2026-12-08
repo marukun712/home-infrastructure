@@ -4,16 +4,18 @@ ListenPort = {{ wg_port }}
 MTU = {{ wg_mtu }}
 PrivateKey = {{ wg_private_key.content | b64decode | trim }}
 
-PostUp = iptables -t nat -A PREROUTING -i {{ ansible_default_ipv4.interface }} -p tcp --dport 22 -j RETURN
-PostUp = iptables -t nat -A PREROUTING -i {{ ansible_default_ipv4.interface }} -p udp --dport {{ wg_port }} -j RETURN
-PostUp = iptables -t nat -A PREROUTING -i {{ ansible_default_ipv4.interface }} -j DNAT --to-destination {{ wg_cluster_address }}
+{% for forward in wg_forwards %}
+PostUp = iptables -t nat -A PREROUTING -i {{ ansible_default_ipv4.interface }} -p {{ forward.protocol }} --dport {{ forward.port }} -j DNAT --to-destination {{ wg_cluster_address }}:{{ forward.target_port }}
+{% endfor %}
+PostUp = iptables -t mangle -A FORWARD -p tcp --tcp-flags SYN,RST SYN -j TCPMSS --set-mss {{ wg_mtu - 40 }}
 PostUp = iptables -t nat -A POSTROUTING -o wg0 -j MASQUERADE
 PostUp = iptables -A FORWARD -i {{ ansible_default_ipv4.interface }} -o wg0 -j ACCEPT
 PostUp = iptables -A FORWARD -i wg0 -o {{ ansible_default_ipv4.interface }} -j ACCEPT
 
-PostDown = iptables -t nat -D PREROUTING -i {{ ansible_default_ipv4.interface }} -p tcp --dport 22 -j RETURN
-PostDown = iptables -t nat -D PREROUTING -i {{ ansible_default_ipv4.interface }} -p udp --dport {{ wg_port }} -j RETURN
-PostDown = iptables -t nat -D PREROUTING -i {{ ansible_default_ipv4.interface }} -j DNAT --to-destination {{ wg_cluster_address }}
+{% for forward in wg_forwards %}
+PostDown = iptables -t nat -D PREROUTING -i {{ ansible_default_ipv4.interface }} -p {{ forward.protocol }} --dport {{ forward.port }} -j DNAT --to-destination {{ wg_cluster_address }}:{{ forward.target_port }}
+{% endfor %}
+PostDown = iptables -t mangle -D FORWARD -p tcp --tcp-flags SYN,RST SYN -j TCPMSS --set-mss {{ wg_mtu - 40 }}
 PostDown = iptables -t nat -D POSTROUTING -o wg0 -j MASQUERADE
 PostDown = iptables -D FORWARD -i {{ ansible_default_ipv4.interface }} -o wg0 -j ACCEPT
 PostDown = iptables -D FORWARD -i wg0 -o {{ ansible_default_ipv4.interface }} -j ACCEPT
