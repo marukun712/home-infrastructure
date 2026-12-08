@@ -191,7 +191,7 @@ TLS終端はサービス側
 | Immich           | http://immich-server.immich.syakechan.internal:2283    | immich-server     | immich     |
 | Kubernetes API   | https://kubernetes.default.syakechan.internal          | kubernetes        | default    |
 | NetBird 管理画面 | https://netbird.maril.blue                             | -                 | -          |
-| MikoPBX          | http://mikopbx.mikopbx.syakechan.internal:8080         | mikopbx           | mikopbx    |
+| MikoPBX          | http://mikopbx.mikopbx.syakechan.internal              | mikopbx           | mikopbx    |
 
 NetBird公開を増やすときはそのサービスのファイルにNetworkResourceを追加する
 

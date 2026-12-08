@@ -53,44 +53,14 @@
             image = "ghcr.io/mikopbx/mikopbx:2026.5.6";
             command = [ "/sbin/docker-entrypoint" ];
             tty = true;
-            env = [
-              {
-                name = "PBX_NAME";
-                value = "mikopbx";
-              }
-              {
-                name = "WEB_PORT";
-                value = "8080";
-              }
-              {
-                name = "WEB_HTTPS_PORT";
-                value = "8443";
-              }
-              {
-                name = "SSH_PORT";
-                value = "2222";
-              }
-              {
-                name = "SIP_PORT";
-                value = "5060";
-              }
-              {
-                name = "TLS_PORT";
-                value = "5061";
-              }
-              {
-                name = "RTP_PORT_FROM";
-                value = "10000";
-              }
-              {
-                name = "RTP_PORT_TO";
-                value = "10800";
-              }
-            ];
             ports = [
               {
                 name = "http";
-                containerPort = 8080;
+                containerPort = 80;
+              }
+              {
+                name = "https";
+                containerPort = 443;
               }
               {
                 name = "sip";
@@ -135,8 +105,8 @@
       ports = [
         {
           name = "http";
-          port = 8080;
-          targetPort = 8080;
+          port = 80;
+          targetPort = 80;
         }
       ];
     };
