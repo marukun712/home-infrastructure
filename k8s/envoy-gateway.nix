@@ -54,16 +54,19 @@ in
         type = "NodePort";
         patch = {
           type = "StrategicMerge";
-          value.spec.ports = [
-            {
-              port = 80;
-              nodePort = 30080;
-            }
-            {
-              port = 443;
-              nodePort = 30443;
-            }
-          ];
+          value.spec = {
+            externalIPs = [ "10.10.0.2" ];
+            ports = [
+              {
+                port = 80;
+                nodePort = 30080;
+              }
+              {
+                port = 443;
+                nodePort = 30443;
+              }
+            ];
+          };
         };
       };
     };

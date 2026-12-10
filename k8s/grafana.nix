@@ -38,9 +38,16 @@ in
       admin.existingSecret = "grafana-admin";
       datasources."datasources.yaml" = {
         apiVersion = 1;
+        deleteDatasources = [
+          {
+            name = "Prometheus";
+            orgId = 1;
+          }
+        ];
         datasources = [
           {
             name = "Prometheus";
+            uid = "prometheus";
             type = "prometheus";
             access = "proxy";
             url = "http://prometheus-server.monitoring.svc.cluster.local";
