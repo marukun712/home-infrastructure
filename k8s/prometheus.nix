@@ -46,6 +46,7 @@ in
       server.persistentVolume.size = "20Gi";
       extraScrapeConfigs = ''
         - job_name: snmp-ix
+          scrape_interval: 15s
           metrics_path: /snmp
           params:
             auth: [syakechan_v2]
@@ -63,6 +64,7 @@ in
               replacement: snmp-exporter.monitoring.svc.cluster.local:9116
 
         - job_name: snmp-procurve
+          scrape_interval: 15s
           metrics_path: /snmp
           params:
             auth: [syakechan_v2]
@@ -77,13 +79,6 @@ in
               target_label: instance
             - target_label: __address__
               replacement: snmp-exporter.monitoring.svc.cluster.local:9116
-
-        - job_name: sflow-rt-counters
-          scrape_interval: 15s
-          metrics_path: /prometheus/metrics/ALL/ALL/txt
-          static_configs:
-            - targets:
-                - sflow-rt.monitoring.svc.cluster.local:8008
 
         - job_name: sflow-rt-flows
           scrape_interval: 15s

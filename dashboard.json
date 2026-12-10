@@ -1018,7 +1018,7 @@
 		{
 			"type": "row",
 			"id": 16,
-			"title": "traffic (sFlow)",
+			"title": "traffic",
 			"gridPos": {
 				"h": 1,
 				"w": 24,
@@ -1045,169 +1045,169 @@
 			"targets": [
 				{
 					"refId": "A",
-					"expr": "(sflow_ifinoctets{agent=\"192.168.99.1\", ifindex=\"1\"} + sflow_ifoutoctets{agent=\"192.168.99.1\", ifindex=\"1\"}) * 8",
+					"expr": "(rate(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"1\"}[1m]) + rate(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"1\"}[1m])) * 8",
 					"legendFormat": "1",
 					"instant": true
 				},
 				{
 					"refId": "B",
-					"expr": "(sflow_ifinoctets{agent=\"192.168.99.1\", ifindex=\"2\"} + sflow_ifoutoctets{agent=\"192.168.99.1\", ifindex=\"2\"}) * 8",
+					"expr": "(rate(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"2\"}[1m]) + rate(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"2\"}[1m])) * 8",
 					"legendFormat": "2",
 					"instant": true
 				},
 				{
 					"refId": "C",
-					"expr": "(sflow_ifinoctets{agent=\"192.168.99.1\", ifindex=\"3\"} + sflow_ifoutoctets{agent=\"192.168.99.1\", ifindex=\"3\"}) * 8",
+					"expr": "(rate(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"3\"}[1m]) + rate(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"3\"}[1m])) * 8",
 					"legendFormat": "3",
 					"instant": true
 				},
 				{
 					"refId": "D",
-					"expr": "(sflow_ifinoctets{agent=\"192.168.99.1\", ifindex=\"4\"} + sflow_ifoutoctets{agent=\"192.168.99.1\", ifindex=\"4\"}) * 8",
+					"expr": "(rate(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"4\"}[1m]) + rate(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"4\"}[1m])) * 8",
 					"legendFormat": "4",
 					"instant": true
 				},
 				{
 					"refId": "E",
-					"expr": "(sflow_ifinoctets{agent=\"192.168.99.1\", ifindex=\"5\"} + sflow_ifoutoctets{agent=\"192.168.99.1\", ifindex=\"5\"}) * 8",
+					"expr": "(rate(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"5\"}[1m]) + rate(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"5\"}[1m])) * 8",
 					"legendFormat": "5",
 					"instant": true
 				},
 				{
 					"refId": "F",
-					"expr": "(sflow_ifinoctets{agent=\"192.168.99.1\", ifindex=\"6\"} + sflow_ifoutoctets{agent=\"192.168.99.1\", ifindex=\"6\"}) * 8",
+					"expr": "(rate(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"6\"}[1m]) + rate(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"6\"}[1m])) * 8",
 					"legendFormat": "6",
 					"instant": true
 				},
 				{
 					"refId": "G",
-					"expr": "(sflow_ifinoctets{agent=\"192.168.99.1\", ifindex=\"7\"} + sflow_ifoutoctets{agent=\"192.168.99.1\", ifindex=\"7\"}) * 8",
+					"expr": "(rate(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"7\"}[1m]) + rate(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"7\"}[1m])) * 8",
 					"legendFormat": "7",
 					"instant": true
 				},
 				{
 					"refId": "H",
-					"expr": "(sflow_ifinoctets{agent=\"192.168.99.1\", ifindex=\"8\"} + sflow_ifoutoctets{agent=\"192.168.99.1\", ifindex=\"8\"}) * 8",
+					"expr": "(rate(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"8\"}[1m]) + rate(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"8\"}[1m])) * 8",
 					"legendFormat": "8",
 					"instant": true
 				},
 				{
 					"refId": "I",
-					"expr": "(sflow_ifinoctets{agent=\"192.168.99.1\", ifindex=\"9\"} + sflow_ifoutoctets{agent=\"192.168.99.1\", ifindex=\"9\"}) * 8",
+					"expr": "(rate(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"9\"}[1m]) + rate(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"9\"}[1m])) * 8",
 					"legendFormat": "9",
 					"instant": true
 				},
 				{
 					"refId": "J",
-					"expr": "(sflow_ifinoctets{agent=\"192.168.99.1\", ifindex=\"10\"} + sflow_ifoutoctets{agent=\"192.168.99.1\", ifindex=\"10\"}) * 8",
+					"expr": "(rate(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"10\"}[1m]) + rate(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"10\"}[1m])) * 8",
 					"legendFormat": "10",
 					"instant": true
 				},
 				{
 					"refId": "K",
-					"expr": "(sflow_ifinoctets{agent=\"192.168.99.1\", ifindex=\"11\"} + sflow_ifoutoctets{agent=\"192.168.99.1\", ifindex=\"11\"}) * 8",
+					"expr": "(rate(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"11\"}[1m]) + rate(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"11\"}[1m])) * 8",
 					"legendFormat": "11",
 					"instant": true
 				},
 				{
 					"refId": "L",
-					"expr": "(sflow_ifinoctets{agent=\"192.168.99.1\", ifindex=\"12\"} + sflow_ifoutoctets{agent=\"192.168.99.1\", ifindex=\"12\"}) * 8",
+					"expr": "(rate(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"12\"}[1m]) + rate(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"12\"}[1m])) * 8",
 					"legendFormat": "12",
 					"instant": true
 				},
 				{
 					"refId": "M",
-					"expr": "(sflow_ifinoctets{agent=\"192.168.99.1\", ifindex=\"13\"} + sflow_ifoutoctets{agent=\"192.168.99.1\", ifindex=\"13\"}) * 8",
+					"expr": "(rate(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"13\"}[1m]) + rate(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"13\"}[1m])) * 8",
 					"legendFormat": "13",
 					"instant": true
 				},
 				{
 					"refId": "N",
-					"expr": "(sflow_ifinoctets{agent=\"192.168.99.1\", ifindex=\"14\"} + sflow_ifoutoctets{agent=\"192.168.99.1\", ifindex=\"14\"}) * 8",
+					"expr": "(rate(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"14\"}[1m]) + rate(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"14\"}[1m])) * 8",
 					"legendFormat": "14",
 					"instant": true
 				},
 				{
 					"refId": "O",
-					"expr": "(sflow_ifinoctets{agent=\"192.168.99.1\", ifindex=\"15\"} + sflow_ifoutoctets{agent=\"192.168.99.1\", ifindex=\"15\"}) * 8",
+					"expr": "(rate(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"15\"}[1m]) + rate(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"15\"}[1m])) * 8",
 					"legendFormat": "15",
 					"instant": true
 				},
 				{
 					"refId": "P",
-					"expr": "(sflow_ifinoctets{agent=\"192.168.99.1\", ifindex=\"16\"} + sflow_ifoutoctets{agent=\"192.168.99.1\", ifindex=\"16\"}) * 8",
+					"expr": "(rate(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"16\"}[1m]) + rate(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"16\"}[1m])) * 8",
 					"legendFormat": "16",
 					"instant": true
 				},
 				{
 					"refId": "Q",
-					"expr": "(sflow_ifinoctets{agent=\"192.168.99.1\", ifindex=\"17\"} + sflow_ifoutoctets{agent=\"192.168.99.1\", ifindex=\"17\"}) * 8",
+					"expr": "(rate(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"17\"}[1m]) + rate(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"17\"}[1m])) * 8",
 					"legendFormat": "17",
 					"instant": true
 				},
 				{
 					"refId": "R",
-					"expr": "(sflow_ifinoctets{agent=\"192.168.99.1\", ifindex=\"18\"} + sflow_ifoutoctets{agent=\"192.168.99.1\", ifindex=\"18\"}) * 8",
+					"expr": "(rate(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"18\"}[1m]) + rate(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"18\"}[1m])) * 8",
 					"legendFormat": "18",
 					"instant": true
 				},
 				{
 					"refId": "S",
-					"expr": "(sflow_ifinoctets{agent=\"192.168.99.1\", ifindex=\"19\"} + sflow_ifoutoctets{agent=\"192.168.99.1\", ifindex=\"19\"}) * 8",
+					"expr": "(rate(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"19\"}[1m]) + rate(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"19\"}[1m])) * 8",
 					"legendFormat": "19",
 					"instant": true
 				},
 				{
 					"refId": "T",
-					"expr": "(sflow_ifinoctets{agent=\"192.168.99.1\", ifindex=\"20\"} + sflow_ifoutoctets{agent=\"192.168.99.1\", ifindex=\"20\"}) * 8",
+					"expr": "(rate(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"20\"}[1m]) + rate(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"20\"}[1m])) * 8",
 					"legendFormat": "20",
 					"instant": true
 				},
 				{
 					"refId": "U",
-					"expr": "(sflow_ifinoctets{agent=\"192.168.99.1\", ifindex=\"21\"} + sflow_ifoutoctets{agent=\"192.168.99.1\", ifindex=\"21\"}) * 8",
+					"expr": "(rate(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"21\"}[1m]) + rate(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"21\"}[1m])) * 8",
 					"legendFormat": "21",
 					"instant": true
 				},
 				{
 					"refId": "V",
-					"expr": "(sflow_ifinoctets{agent=\"192.168.99.1\", ifindex=\"22\"} + sflow_ifoutoctets{agent=\"192.168.99.1\", ifindex=\"22\"}) * 8",
+					"expr": "(rate(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"22\"}[1m]) + rate(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"22\"}[1m])) * 8",
 					"legendFormat": "22",
 					"instant": true
 				},
 				{
 					"refId": "W",
-					"expr": "(sflow_ifinoctets{agent=\"192.168.99.1\", ifindex=\"23\"} + sflow_ifoutoctets{agent=\"192.168.99.1\", ifindex=\"23\"}) * 8",
+					"expr": "(rate(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"23\"}[1m]) + rate(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"23\"}[1m])) * 8",
 					"legendFormat": "23",
 					"instant": true
 				},
 				{
 					"refId": "X",
-					"expr": "(sflow_ifinoctets{agent=\"192.168.99.1\", ifindex=\"24\"} + sflow_ifoutoctets{agent=\"192.168.99.1\", ifindex=\"24\"}) * 8",
+					"expr": "(rate(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"24\"}[1m]) + rate(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"24\"}[1m])) * 8",
 					"legendFormat": "24",
 					"instant": true
 				},
 				{
 					"refId": "Y",
-					"expr": "(sflow_ifinoctets{agent=\"192.168.99.1\", ifindex=\"25\"} + sflow_ifoutoctets{agent=\"192.168.99.1\", ifindex=\"25\"}) * 8",
+					"expr": "(rate(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"25\"}[1m]) + rate(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"25\"}[1m])) * 8",
 					"legendFormat": "25",
 					"instant": true
 				},
 				{
 					"refId": "Z",
-					"expr": "(sflow_ifinoctets{agent=\"192.168.99.1\", ifindex=\"26\"} + sflow_ifoutoctets{agent=\"192.168.99.1\", ifindex=\"26\"}) * 8",
+					"expr": "(rate(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"26\"}[1m]) + rate(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"26\"}[1m])) * 8",
 					"legendFormat": "26",
 					"instant": true
 				},
 				{
 					"refId": "AA",
-					"expr": "(sflow_ifinoctets{agent=\"192.168.99.1\", ifindex=\"27\"} + sflow_ifoutoctets{agent=\"192.168.99.1\", ifindex=\"27\"}) * 8",
+					"expr": "(rate(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"27\"}[1m]) + rate(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"27\"}[1m])) * 8",
 					"legendFormat": "27",
 					"instant": true
 				},
 				{
 					"refId": "AB",
-					"expr": "(sflow_ifinoctets{agent=\"192.168.99.1\", ifindex=\"28\"} + sflow_ifoutoctets{agent=\"192.168.99.1\", ifindex=\"28\"}) * 8",
+					"expr": "(rate(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"28\"}[1m]) + rate(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"28\"}[1m])) * 8",
 					"legendFormat": "28",
 					"instant": true
 				}
