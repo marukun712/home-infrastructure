@@ -218,3 +218,9 @@ kubeconfigの宛先をLAN IPではなくNetBird IPにする
 kubectl config set-cluster my-cluster --server=https://kubernetes.default.syakechan.internal
 kubectl config set-cluster my-cluster --tls-server-name=kubernetes.default.svc
 ```
+
+## deadman
+
+```bash
+sh deadman.sh
+```
