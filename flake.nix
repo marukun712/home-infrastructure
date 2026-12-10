@@ -37,6 +37,8 @@
           caddy = render ./k8s/caddy.nix;
           envoy-gateway = render ./k8s/envoy-gateway.nix;
           mikopbx = render ./k8s/mikopbx.nix;
+          snmp-exporter = render ./k8s/snmp-exporter.nix;
+          sflow-rt = render ./k8s/sflow-rt.nix;
           netbird-tf = terranix.lib.terranixConfiguration {
             inherit pkgs;
             modules = [ ./tf/netbird.nix ];
