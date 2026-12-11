@@ -14,3 +14,10 @@ apiVersion: v1alpha1
 kind: UserVolumeConfig
 name: local-path-provisioner
 volumeType: directory
+---
+apiVersion: v1alpha1
+kind: KubeProxyConfig
+config:
+  nodePortAddresses:
+    - 192.168.20.0/24
+    - 10.10.0.0/24

@@ -55,7 +55,6 @@ in
         patch = {
           type = "StrategicMerge";
           value.spec = {
-            externalIPs = [ "10.10.0.2" ];
             ports = [
               {
                 port = 80;
