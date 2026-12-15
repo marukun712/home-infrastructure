@@ -153,45 +153,51 @@ cp wg-patch.example.yaml wg-patch.yaml
 
 ### 公開するサービスを増やす
 
-publicサービスを増やすときはそのサービスのファイルにHTTPRouteとTLSRouteを追加する
+GatewayでTLS終端をする場合は追加
+
+```nix
+{
+  name = "<name>";
+  protocol = "HTTPS";
+  port = 443;
+  hostname = "example.maril.blue";
+  tls = {
+    mode = "Terminate";
+    certificateRefs = [ { name = "<name>-tls"; } ];
+  };
+  allowedRoutes.namespaces.from = "All";
+}
+```
+
+Gateway -> サービスのHTTPRouteをサービスごとのnixファイルに追加する
 
 ```nix
 kubernetes.customTypes = [
   { group = "gateway.networking.k8s.io"; version = "v1"; kind = "HTTPRoute"; attrName = "httproutes"; }
-  { group = "gateway.networking.k8s.io"; version = "v1"; kind = "TLSRoute"; attrName = "tlsroutes"; }
 ];
 
 kubernetes.resources.httproutes.<name> = {
-  metadata.namespace = "web";
+  metadata.namespace = "<namespace>";
   spec = {
-    parentRefs = [ { name = "public"; sectionName = "http"; } ];
+    parentRefs = [ { name = "public"; namespace = "web"; sectionName = "<name>"; } ];
     hostnames = [ "example.maril.blue" ];
-    rules = [ { backendRefs = [ { name = "<service>"; port = 80; } ]; } ];
-  };
-};
-
-kubernetes.resources.tlsroutes.<name> = {
-  metadata.namespace = "web";
-  spec = {
-    parentRefs = [ { name = "public"; sectionName = "tls"; } ];
-    hostnames = [ "example.maril.blue" ];
-    rules = [ { backendRefs = [ { name = "<service>"; port = 443; } ]; } ];
+    rules = [ { backendRefs = [ { name = "<service>"; port = <port>; } ]; } ];
   };
 };
 ```
 
-TLS終端はサービス側
-
 ## アクセスできるサービス
 
-| サービス         | URL                                                    | Service           | Namespace  |
-| ---------------- | ------------------------------------------------------ | ----------------- | ---------- |
-| Grafana          | http://grafana.monitoring.syakechan.internal           | grafana           | monitoring |
-| Prometheus       | http://prometheus-server.monitoring.syakechan.internal | prometheus-server | monitoring |
-| Immich           | http://immich-server.immich.syakechan.internal:2283    | immich-server     | immich     |
-| Kubernetes API   | https://kubernetes.default.syakechan.internal          | kubernetes        | default    |
-| NetBird 管理画面 | https://netbird.maril.blue                             | -                 | -          |
-| MikoPBX          | https://mikopbx.mikopbx.syakechan.internal             | mikopbx           | mikopbx    |
+| サービス         | URL                                                    | Service           | Namespace   |
+| ---------------- | ------------------------------------------------------ | ----------------- | ----------- |
+| Grafana          | http://grafana.monitoring.syakechan.internal           | grafana           | monitoring  |
+| Prometheus       | http://prometheus-server.monitoring.syakechan.internal | prometheus-server | monitoring  |
+| Immich           | http://immich-server.immich.syakechan.internal:2283    | immich-server     | immich      |
+| Kubernetes API   | https://kubernetes.default.syakechan.internal          | kubernetes        | default     |
+| NetBird 管理画面 | https://netbird.maril.blue                             | -                 | -           |
+| Uptime Kuma      | https://status.maril.blue                              | uptime-kuma       | uptime-kuma |
+| Uptime Kuma (LL) | https://ll-status.maril.blue                           | ll-uptime-kuma    | uptime-kuma |
+| MikoPBX          | https://mikopbx.mikopbx.syakechan.internal             | mikopbx           | mikopbx     |
 
 NetBird公開を増やすときはそのサービスのファイルにNetworkResourceを追加する
 

@@ -1,15 +1,25 @@
 { kubenix, ... }:
+let
+  snmpExporterChart = kubenix.lib.helm.fetch {
+    repo = "https://prometheus-community.github.io/helm-charts";
+    chart = "prometheus-snmp-exporter";
+    version = "9.21.1";
+    sha256 = "sha256-rjtZMrW4iEPct1QGCpiYhBZfOwR4/ZZG36n6h9r6qA4=";
+  };
+in
 {
   imports = with kubenix.modules; [
     k8s
+    helm
   ];
 
   kubenix.project = "my-cluster";
   kubernetes.version = "1.37";
 
-  kubernetes.resources.configMaps.snmp-exporter = {
-    metadata.namespace = "monitoring";
-    data."snmp.yml" = ''
+  kubernetes.helm.releases.snmp-exporter = {
+    chart = snmpExporterChart;
+    namespace = "monitoring";
+    values.config = ''
       auths:
         syakechan_v2:
           community: syakechan
@@ -105,54 +115,5 @@
               oid: 1.3.6.1.2.1.2.2.1.2
               type: DisplayString
     '';
-  };
-
-  kubernetes.resources.deployments.snmp-exporter = {
-    metadata.namespace = "monitoring";
-    spec = {
-      replicas = 1;
-      selector.matchLabels.app = "snmp-exporter";
-      template = {
-        metadata.labels.app = "snmp-exporter";
-        spec = {
-          containers.snmp-exporter = {
-            image = "prom/snmp-exporter:v0.31.0";
-            args = [ "--config.file=/etc/snmp_exporter/snmp.yml" ];
-            ports = [
-              {
-                name = "http";
-                containerPort = 9116;
-              }
-            ];
-            volumeMounts = [
-              {
-                name = "config";
-                mountPath = "/etc/snmp_exporter";
-              }
-            ];
-          };
-          volumes = [
-            {
-              name = "config";
-              configMap.name = "snmp-exporter";
-            }
-          ];
-        };
-      };
-    };
-  };
-
-  kubernetes.resources.services.snmp-exporter = {
-    metadata.namespace = "monitoring";
-    spec = {
-      selector.app = "snmp-exporter";
-      ports = [
-        {
-          name = "http";
-          port = 9116;
-          targetPort = 9116;
-        }
-      ];
-    };
   };
 }

@@ -1,64 +1,58 @@
 {
-	"uid": "homelab",
-	"title": "homelab monitoring",
-	"editable": true,
-	"schemaVersion": 41,
-	"timezone": "browser",
-	"refresh": "30s",
-	"time": {
-		"from": "now-6h",
-		"to": "now"
+	"annotations": {
+		"list": [
+			{
+				"builtIn": 1,
+				"datasource": {
+					"type": "grafana",
+					"uid": "-- Grafana --"
+				},
+				"enable": true,
+				"hide": true,
+				"iconColor": "rgba(0, 211, 255, 1)",
+				"name": "Annotations & Alerts",
+				"type": "dashboard"
+			}
+		]
 	},
+	"editable": true,
+	"fiscalYearStartMonth": 0,
+	"graphTooltip": 0,
+	"id": 0,
+	"links": [],
 	"panels": [
 		{
-			"type": "row",
-			"id": 1,
-			"title": "cluster",
+			"collapsed": false,
 			"gridPos": {
 				"h": 1,
 				"w": 24,
 				"x": 0,
 				"y": 0
 			},
-			"collapsed": false,
-			"panels": []
+			"id": 1,
+			"panels": [],
+			"title": "cluster",
+			"type": "row"
 		},
 		{
-			"type": "stat",
-			"id": 4,
-			"title": "node cpu",
 			"datasource": {
 				"type": "prometheus",
 				"uid": "prometheus"
 			},
-			"gridPos": {
-				"h": 3,
-				"w": 6,
-				"x": 0,
-				"y": 1
-			},
-			"targets": [
-				{
-					"refId": "A",
-					"expr": "100 - avg by (node) (rate(node_cpu_seconds_total{mode=\"idle\"}[5m])) * 100",
-					"legendFormat": "{{node}}",
-					"instant": true
-				}
-			],
 			"fieldConfig": {
 				"defaults": {
-					"unit": "percent",
-					"min": 0,
-					"max": 100,
 					"color": {
 						"mode": "thresholds"
 					},
+					"mappings": [],
+					"max": 100,
+					"min": 0,
 					"thresholds": {
 						"mode": "absolute",
 						"steps": [
 							{
 								"color": "green",
-								"value": null
+								"value": 0
 							},
 							{
 								"color": "yellow",
@@ -70,30 +64,77 @@
 							}
 						]
 					},
-					"mappings": []
+					"unit": "percent"
 				},
 				"overrides": []
 			},
+			"gridPos": {
+				"h": 3,
+				"w": 6,
+				"x": 0,
+				"y": 1
+			},
+			"id": 4,
 			"options": {
 				"colorMode": "background",
 				"graphMode": "none",
 				"justifyMode": "auto",
 				"orientation": "auto",
-				"textMode": "value",
+				"percentChangeColorMode": "standard",
 				"reduceOptions": {
 					"calcs": ["lastNotNull"],
 					"fields": "",
 					"values": false
+				},
+				"showPercentChange": false,
+				"textMode": "value",
+				"wideLayout": true
+			},
+			"pluginVersion": "12.3.1",
+			"targets": [
+				{
+					"expr": "100 - avg by (node) (rate(node_cpu_seconds_total{mode=\"idle\"}[5m])) * 100",
+					"instant": true,
+					"legendFormat": "{{node}}",
+					"refId": "A"
 				}
-			}
+			],
+			"title": "node cpu",
+			"type": "stat"
 		},
 		{
-			"type": "stat",
-			"id": 5,
-			"title": "node memory",
 			"datasource": {
 				"type": "prometheus",
 				"uid": "prometheus"
+			},
+			"fieldConfig": {
+				"defaults": {
+					"color": {
+						"mode": "thresholds"
+					},
+					"mappings": [],
+					"max": 100,
+					"min": 0,
+					"thresholds": {
+						"mode": "absolute",
+						"steps": [
+							{
+								"color": "green",
+								"value": 0
+							},
+							{
+								"color": "yellow",
+								"value": 70
+							},
+							{
+								"color": "red",
+								"value": 90
+							}
+						]
+					},
+					"unit": "percent"
+				},
+				"overrides": []
 			},
 			"gridPos": {
 				"h": 3,
@@ -101,90 +142,51 @@
 				"x": 6,
 				"y": 1
 			},
-			"targets": [
-				{
-					"refId": "A",
-					"expr": "(1 - node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes) * 100",
-					"legendFormat": "{{node}}",
-					"instant": true
-				}
-			],
-			"fieldConfig": {
-				"defaults": {
-					"unit": "percent",
-					"min": 0,
-					"max": 100,
-					"color": {
-						"mode": "thresholds"
-					},
-					"thresholds": {
-						"mode": "absolute",
-						"steps": [
-							{
-								"color": "green",
-								"value": null
-							},
-							{
-								"color": "yellow",
-								"value": 70
-							},
-							{
-								"color": "red",
-								"value": 90
-							}
-						]
-					},
-					"mappings": []
-				},
-				"overrides": []
-			},
+			"id": 5,
 			"options": {
 				"colorMode": "background",
 				"graphMode": "none",
 				"justifyMode": "auto",
 				"orientation": "auto",
-				"textMode": "value",
+				"percentChangeColorMode": "standard",
 				"reduceOptions": {
 					"calcs": ["lastNotNull"],
 					"fields": "",
 					"values": false
+				},
+				"showPercentChange": false,
+				"textMode": "value",
+				"wideLayout": true
+			},
+			"pluginVersion": "12.3.1",
+			"targets": [
+				{
+					"expr": "(1 - node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes) * 100",
+					"instant": true,
+					"legendFormat": "{{node}}",
+					"refId": "A"
 				}
-			}
+			],
+			"title": "node memory",
+			"type": "stat"
 		},
 		{
-			"type": "stat",
-			"id": 6,
-			"title": "node temperature",
 			"datasource": {
 				"type": "prometheus",
 				"uid": "prometheus"
 			},
-			"gridPos": {
-				"h": 3,
-				"w": 6,
-				"x": 12,
-				"y": 1
-			},
-			"targets": [
-				{
-					"refId": "A",
-					"expr": "max by (node) (node_hwmon_temp_celsius)",
-					"legendFormat": "{{node}}",
-					"instant": true
-				}
-			],
 			"fieldConfig": {
 				"defaults": {
-					"unit": "celsius",
 					"color": {
 						"mode": "thresholds"
 					},
+					"mappings": [],
 					"thresholds": {
 						"mode": "absolute",
 						"steps": [
 							{
 								"color": "green",
-								"value": null
+								"value": 0
 							},
 							{
 								"color": "yellow",
@@ -196,30 +198,70 @@
 							}
 						]
 					},
-					"mappings": []
+					"unit": "celsius"
 				},
 				"overrides": []
 			},
+			"gridPos": {
+				"h": 3,
+				"w": 6,
+				"x": 12,
+				"y": 1
+			},
+			"id": 6,
 			"options": {
 				"colorMode": "background",
 				"graphMode": "none",
 				"justifyMode": "auto",
 				"orientation": "auto",
-				"textMode": "value",
+				"percentChangeColorMode": "standard",
 				"reduceOptions": {
 					"calcs": ["lastNotNull"],
 					"fields": "",
 					"values": false
+				},
+				"showPercentChange": false,
+				"textMode": "value",
+				"wideLayout": true
+			},
+			"pluginVersion": "12.3.1",
+			"targets": [
+				{
+					"expr": "max by (node) (node_hwmon_temp_celsius)",
+					"instant": true,
+					"legendFormat": "{{node}}",
+					"refId": "A"
 				}
-			}
+			],
+			"title": "node temperature",
+			"type": "stat"
 		},
 		{
-			"type": "stat",
-			"id": 3,
-			"title": "abnormal pods",
 			"datasource": {
 				"type": "prometheus",
 				"uid": "prometheus"
+			},
+			"fieldConfig": {
+				"defaults": {
+					"color": {
+						"mode": "thresholds"
+					},
+					"mappings": [],
+					"thresholds": {
+						"mode": "absolute",
+						"steps": [
+							{
+								"color": "green",
+								"value": 0
+							},
+							{
+								"color": "red",
+								"value": 1
+							}
+						]
+					}
+				},
+				"overrides": []
 			},
 			"gridPos": {
 				"h": 3,
@@ -227,238 +269,198 @@
 				"x": 18,
 				"y": 1
 			},
-			"targets": [
-				{
-					"refId": "A",
-					"expr": "count(kube_pod_status_phase{phase=~\"Pending|Failed|Unknown\"} == 1) or vector(0)",
-					"legendFormat": "pods",
-					"instant": true
-				}
-			],
-			"fieldConfig": {
-				"defaults": {
-					"color": {
-						"mode": "thresholds"
-					},
-					"thresholds": {
-						"mode": "absolute",
-						"steps": [
-							{
-								"color": "green",
-								"value": null
-							},
-							{
-								"color": "red",
-								"value": 1
-							}
-						]
-					},
-					"mappings": []
-				},
-				"overrides": []
-			},
+			"id": 3,
 			"options": {
 				"colorMode": "background",
 				"graphMode": "none",
 				"justifyMode": "auto",
 				"orientation": "auto",
-				"textMode": "value",
+				"percentChangeColorMode": "standard",
 				"reduceOptions": {
 					"calcs": ["lastNotNull"],
 					"fields": "",
 					"values": false
+				},
+				"showPercentChange": false,
+				"textMode": "value",
+				"wideLayout": true
+			},
+			"pluginVersion": "12.3.1",
+			"targets": [
+				{
+					"expr": "count(kube_pod_status_phase{phase=~\"Pending|Failed|Unknown\"} == 1) or vector(0)",
+					"instant": true,
+					"legendFormat": "pods",
+					"refId": "A"
 				}
-			}
+			],
+			"title": "abnormal pods",
+			"type": "stat"
 		},
 		{
-			"type": "stat",
-			"id": 2,
-			"title": "service status",
 			"datasource": {
 				"type": "prometheus",
 				"uid": "prometheus"
 			},
-			"gridPos": {
-				"h": 5,
-				"w": 24,
-				"x": 0,
-				"y": 6
-			},
-			"targets": [
-				{
-					"refId": "A",
-					"expr": "min(kube_deployment_status_replicas_ready{namespace=\"web\"}) >= bool 1",
-					"legendFormat": "caddy",
-					"instant": true
-				},
-				{
-					"refId": "C",
-					"expr": "min(kube_deployment_status_replicas_ready{namespace=\"envoy-gateway-system\"}) >= bool 1",
-					"legendFormat": "envoy-gateway",
-					"instant": true
-				},
-				{
-					"refId": "D",
-					"expr": "min(kube_deployment_status_replicas_ready{namespace=\"monitoring\", deployment=\"grafana\"}) >= bool 1",
-					"legendFormat": "grafana",
-					"instant": true
-				},
-				{
-					"refId": "E",
-					"expr": "min(kube_deployment_status_replicas_ready{namespace=\"immich\"} or kube_statefulset_status_replicas_ready{namespace=\"immich\"}) >= bool 1",
-					"legendFormat": "immich",
-					"instant": true
-				},
-				{
-					"refId": "G",
-					"expr": "min(kube_deployment_status_replicas_ready{namespace=\"mikopbx\"}) >= bool 1",
-					"legendFormat": "mikopbx",
-					"instant": true
-				},
-				{
-					"refId": "H",
-					"expr": "min(kube_deployment_status_replicas_ready{namespace=\"netbird\"}) >= bool 1",
-					"legendFormat": "netbird",
-					"instant": true
-				},
-				{
-					"refId": "I",
-					"expr": "min(kube_deployment_status_replicas_ready{namespace=\"monitoring\", deployment=~\"prometheus-.*\"} or kube_statefulset_status_replicas_ready{namespace=\"monitoring\"} or kube_daemonset_status_number_ready{namespace=\"monitoring\"}) >= bool 1",
-					"legendFormat": "prometheus",
-					"instant": true
-				},
-				{
-					"refId": "J",
-					"expr": "min(kube_deployment_status_replicas_ready{namespace=\"monitoring\", deployment=\"sflow-rt\"}) >= bool 1",
-					"legendFormat": "sflow-rt",
-					"instant": true
-				},
-				{
-					"refId": "K",
-					"expr": "min(kube_deployment_status_replicas_ready{namespace=\"monitoring\", deployment=\"snmp-exporter\"}) >= bool 1",
-					"legendFormat": "snmp-exporter",
-					"instant": true
-				}
-			],
 			"fieldConfig": {
 				"defaults": {
 					"color": {
 						"mode": "thresholds"
 					},
+					"mappings": [
+						{
+							"options": {
+								"0": {
+									"color": "red",
+									"index": 0,
+									"text": "DOWN"
+								},
+								"1": {
+									"color": "green",
+									"index": 1,
+									"text": "UP"
+								}
+							},
+							"type": "value"
+						},
+						{
+							"options": {
+								"match": "null",
+								"result": {
+									"color": "red",
+									"index": 2,
+									"text": "NO DATA"
+								}
+							},
+							"type": "special"
+						}
+					],
 					"thresholds": {
 						"mode": "absolute",
 						"steps": [
 							{
 								"color": "text",
-								"value": null
+								"value": 0
 							}
 						]
-					},
-					"mappings": [
-						{
-							"type": "value",
-							"options": {
-								"0": {
-									"text": "DOWN",
-									"color": "red",
-									"index": 0
-								},
-								"1": {
-									"text": "UP",
-									"color": "green",
-									"index": 1
-								}
-							}
-						},
-						{
-							"type": "special",
-							"options": {
-								"match": "null",
-								"result": {
-									"text": "NO DATA",
-									"color": "red",
-									"index": 2
-								}
-							}
-						}
-					]
+					}
 				},
 				"overrides": []
 			},
+			"gridPos": {
+				"h": 5,
+				"w": 24,
+				"x": 0,
+				"y": 4
+			},
+			"id": 2,
 			"options": {
 				"colorMode": "background",
 				"graphMode": "none",
 				"justifyMode": "auto",
 				"orientation": "auto",
-				"textMode": "value_and_name",
+				"percentChangeColorMode": "standard",
 				"reduceOptions": {
 					"calcs": ["lastNotNull"],
 					"fields": "",
 					"values": false
+				},
+				"showPercentChange": false,
+				"textMode": "value_and_name",
+				"wideLayout": true
+			},
+			"pluginVersion": "12.3.1",
+			"targets": [
+				{
+					"expr": "min(kube_deployment_status_replicas_ready{namespace=\"web\"}) >= bool 1",
+					"instant": true,
+					"legendFormat": "caddy",
+					"refId": "A"
+				},
+				{
+					"expr": "min(kube_deployment_status_replicas_ready{namespace=\"envoy-gateway-system\"}) >= bool 1",
+					"instant": true,
+					"legendFormat": "envoy-gateway",
+					"refId": "C"
+				},
+				{
+					"expr": "min(kube_deployment_status_replicas_ready{namespace=\"monitoring\", deployment=\"grafana\"}) >= bool 1",
+					"instant": true,
+					"legendFormat": "grafana",
+					"refId": "D"
+				},
+				{
+					"expr": "min(kube_deployment_status_replicas_ready{namespace=\"immich\"} or kube_statefulset_status_replicas_ready{namespace=\"immich\"}) >= bool 1",
+					"instant": true,
+					"legendFormat": "immich",
+					"refId": "E"
+				},
+				{
+					"expr": "min(kube_deployment_status_replicas_ready{namespace=\"mikopbx\"}) >= bool 1",
+					"instant": true,
+					"legendFormat": "mikopbx",
+					"refId": "G"
+				},
+				{
+					"expr": "min(kube_deployment_status_replicas_ready{namespace=\"netbird\"}) >= bool 1",
+					"instant": true,
+					"legendFormat": "netbird",
+					"refId": "H"
+				},
+				{
+					"expr": "min(kube_deployment_status_replicas_ready{namespace=\"monitoring\", deployment=~\"prometheus-.*\"} or kube_statefulset_status_replicas_ready{namespace=\"monitoring\"} or kube_daemonset_status_number_ready{namespace=\"monitoring\"}) >= bool 1",
+					"instant": true,
+					"legendFormat": "prometheus",
+					"refId": "I"
+				},
+				{
+					"expr": "min(kube_deployment_status_replicas_ready{namespace=\"monitoring\", deployment=\"sflow-rt\"}) >= bool 1",
+					"instant": true,
+					"legendFormat": "sflow-rt",
+					"refId": "J"
+				},
+				{
+					"expr": "min(kube_deployment_status_replicas_ready{namespace=\"monitoring\", deployment=\"snmp-exporter\"}) >= bool 1",
+					"instant": true,
+					"legendFormat": "snmp-exporter",
+					"refId": "K"
 				}
-			}
+			],
+			"title": "service status",
+			"type": "stat"
 		},
 		{
-			"type": "row",
-			"id": 7,
-			"title": "network devices",
+			"collapsed": false,
 			"gridPos": {
 				"h": 1,
 				"w": 24,
 				"x": 0,
-				"y": 13
+				"y": 9
 			},
-			"collapsed": false,
-			"panels": []
+			"id": 7,
+			"panels": [],
+			"title": "network devices",
+			"type": "row"
 		},
 		{
-			"type": "bargauge",
-			"id": 8,
-			"title": "device cpu",
 			"datasource": {
 				"type": "prometheus",
 				"uid": "prometheus"
 			},
-			"gridPos": {
-				"h": 5,
-				"w": 8,
-				"x": 0,
-				"y": 14
-			},
-			"targets": [
-				{
-					"refId": "A",
-					"expr": "picoSchedRtUtl1Min{instance=\"192.168.99.11\"}",
-					"legendFormat": "RT01",
-					"instant": true
-				},
-				{
-					"refId": "B",
-					"expr": "picoSchedRtUtl1Min{instance=\"192.168.99.12\"}",
-					"legendFormat": "RT02",
-					"instant": true
-				},
-				{
-					"refId": "C",
-					"expr": "hpSwitchCpuStat{instance=\"192.168.99.1\"}",
-					"legendFormat": "SW01",
-					"instant": true
-				}
-			],
 			"fieldConfig": {
 				"defaults": {
-					"unit": "percent",
-					"min": 0,
-					"max": 100,
 					"color": {
 						"mode": "thresholds"
 					},
+					"mappings": [],
+					"max": 100,
+					"min": 0,
 					"thresholds": {
 						"mode": "absolute",
 						"steps": [
 							{
 								"color": "green",
-								"value": null
+								"value": 0
 							},
 							{
 								"color": "yellow",
@@ -470,141 +472,167 @@
 							}
 						]
 					},
-					"mappings": []
+					"unit": "percent"
 				},
 				"overrides": []
 			},
+			"gridPos": {
+				"h": 5,
+				"w": 8,
+				"x": 0,
+				"y": 10
+			},
+			"id": 8,
 			"options": {
 				"displayMode": "basic",
+				"legend": {
+					"calcs": [],
+					"displayMode": "list",
+					"placement": "bottom",
+					"showLegend": false
+				},
+				"maxVizHeight": 300,
+				"minVizHeight": 24,
+				"minVizWidth": 8,
+				"namePlacement": "auto",
 				"orientation": "horizontal",
-				"showUnfilled": true,
-				"valueMode": "text",
 				"reduceOptions": {
 					"calcs": ["lastNotNull"],
 					"fields": "",
 					"values": false
 				},
-				"minVizHeight": 24,
-				"minVizWidth": 8
-			}
+				"showUnfilled": true,
+				"sizing": "auto",
+				"valueMode": "text"
+			},
+			"pluginVersion": "12.3.1",
+			"targets": [
+				{
+					"expr": "picoSchedRtUtl1Min{instance=\"192.168.99.11\"}",
+					"instant": true,
+					"legendFormat": "RT01",
+					"refId": "A"
+				},
+				{
+					"expr": "picoSchedRtUtl1Min{instance=\"192.168.99.12\"}",
+					"instant": true,
+					"legendFormat": "RT02",
+					"refId": "B"
+				},
+				{
+					"expr": "hpSwitchCpuStat{instance=\"192.168.99.1\"}",
+					"instant": true,
+					"legendFormat": "SW01",
+					"refId": "C"
+				}
+			],
+			"title": "device cpu",
+			"type": "bargauge"
 		},
 		{
-			"type": "bargauge",
-			"id": 9,
-			"title": "device memory",
 			"datasource": {
 				"type": "prometheus",
 				"uid": "prometheus"
+			},
+			"fieldConfig": {
+				"defaults": {
+					"color": {
+						"mode": "thresholds"
+					},
+					"mappings": [],
+					"max": 100,
+					"min": 0,
+					"thresholds": {
+						"mode": "absolute",
+						"steps": [
+							{
+								"color": "green",
+								"value": 0
+							},
+							{
+								"color": "yellow",
+								"value": 70
+							},
+							{
+								"color": "red",
+								"value": 90
+							}
+						]
+					},
+					"unit": "percent"
+				},
+				"overrides": []
 			},
 			"gridPos": {
 				"h": 5,
 				"w": 8,
 				"x": 8,
-				"y": 14
+				"y": 10
 			},
-			"targets": [
-				{
-					"refId": "A",
-					"expr": "picoHeapUtil{instance=\"192.168.99.11\"}",
-					"legendFormat": "RT01",
-					"instant": true
-				},
-				{
-					"refId": "B",
-					"expr": "picoHeapUtil{instance=\"192.168.99.12\"}",
-					"legendFormat": "RT02",
-					"instant": true
-				},
-				{
-					"refId": "C",
-					"expr": "hpLocalMemAllocBytes{instance=\"192.168.99.1\"} / hpLocalMemTotalBytes{instance=\"192.168.99.1\"} * 100",
-					"legendFormat": "SW01",
-					"instant": true
-				}
-			],
-			"fieldConfig": {
-				"defaults": {
-					"unit": "percent",
-					"min": 0,
-					"max": 100,
-					"color": {
-						"mode": "thresholds"
-					},
-					"thresholds": {
-						"mode": "absolute",
-						"steps": [
-							{
-								"color": "green",
-								"value": null
-							},
-							{
-								"color": "yellow",
-								"value": 70
-							},
-							{
-								"color": "red",
-								"value": 90
-							}
-						]
-					},
-					"mappings": []
-				},
-				"overrides": []
-			},
+			"id": 9,
 			"options": {
 				"displayMode": "basic",
+				"legend": {
+					"calcs": [],
+					"displayMode": "list",
+					"placement": "bottom",
+					"showLegend": false
+				},
+				"maxVizHeight": 300,
+				"minVizHeight": 24,
+				"minVizWidth": 8,
+				"namePlacement": "auto",
 				"orientation": "horizontal",
-				"showUnfilled": true,
-				"valueMode": "text",
 				"reduceOptions": {
 					"calcs": ["lastNotNull"],
 					"fields": "",
 					"values": false
 				},
-				"minVizHeight": 24,
-				"minVizWidth": 8
-			}
+				"showUnfilled": true,
+				"sizing": "auto",
+				"valueMode": "text"
+			},
+			"pluginVersion": "12.3.1",
+			"targets": [
+				{
+					"expr": "picoHeapUtil{instance=\"192.168.99.11\"}",
+					"instant": true,
+					"legendFormat": "RT01",
+					"refId": "A"
+				},
+				{
+					"expr": "picoHeapUtil{instance=\"192.168.99.12\"}",
+					"instant": true,
+					"legendFormat": "RT02",
+					"refId": "B"
+				},
+				{
+					"expr": "hpLocalMemAllocBytes{instance=\"192.168.99.1\"} / hpLocalMemTotalBytes{instance=\"192.168.99.1\"} * 100",
+					"instant": true,
+					"legendFormat": "SW01",
+					"refId": "C"
+				}
+			],
+			"title": "device memory",
+			"type": "bargauge"
 		},
 		{
-			"type": "stat",
-			"id": 10,
-			"title": "router temperature",
 			"datasource": {
 				"type": "prometheus",
 				"uid": "prometheus"
 			},
-			"gridPos": {
-				"h": 5,
-				"w": 8,
-				"x": 16,
-				"y": 14
-			},
-			"targets": [
-				{
-					"refId": "A",
-					"expr": "picoCelsius{instance=\"192.168.99.11\"}",
-					"legendFormat": "RT01",
-					"instant": true
-				},
-				{
-					"refId": "B",
-					"expr": "picoCelsius{instance=\"192.168.99.12\"}",
-					"legendFormat": "RT02",
-					"instant": true
-				}
-			],
 			"fieldConfig": {
 				"defaults": {
-					"unit": "celsius",
 					"color": {
 						"mode": "thresholds"
 					},
+					"mappings": [],
 					"thresholds": {
 						"mode": "absolute",
 						"steps": [
 							{
 								"color": "green",
-								"value": null
+								"value": 0
 							},
 							{
 								"color": "yellow",
@@ -616,691 +644,854 @@
 							}
 						]
 					},
-					"mappings": []
+					"unit": "celsius"
 				},
 				"overrides": []
 			},
+			"gridPos": {
+				"h": 5,
+				"w": 8,
+				"x": 16,
+				"y": 10
+			},
+			"id": 10,
 			"options": {
 				"colorMode": "background",
 				"graphMode": "none",
 				"justifyMode": "auto",
 				"orientation": "auto",
-				"textMode": "value_and_name",
+				"percentChangeColorMode": "standard",
 				"reduceOptions": {
 					"calcs": ["lastNotNull"],
 					"fields": "",
 					"values": false
+				},
+				"showPercentChange": false,
+				"textMode": "value_and_name",
+				"wideLayout": true
+			},
+			"pluginVersion": "12.3.1",
+			"targets": [
+				{
+					"expr": "picoCelsius{instance=\"192.168.99.11\"}",
+					"instant": true,
+					"legendFormat": "RT01",
+					"refId": "A"
+				},
+				{
+					"expr": "picoCelsius{instance=\"192.168.99.12\"}",
+					"instant": true,
+					"legendFormat": "RT02",
+					"refId": "B"
 				}
-			}
+			],
+			"title": "router temperature",
+			"type": "stat"
 		},
 		{
-			"type": "row",
-			"id": 12,
-			"title": "link status",
+			"collapsed": false,
 			"gridPos": {
 				"h": 1,
 				"w": 24,
 				"x": 0,
-				"y": 20
+				"y": 15
 			},
-			"collapsed": false,
-			"panels": []
+			"id": 12,
+			"panels": [],
+			"title": "link status",
+			"type": "row"
 		},
 		{
-			"type": "stat",
-			"id": 13,
-			"title": "RT01 links",
 			"datasource": {
 				"type": "prometheus",
 				"uid": "prometheus"
 			},
-			"gridPos": {
-				"h": 5,
-				"w": 12,
-				"x": 0,
-				"y": 21
-			},
-			"targets": [
-				{
-					"refId": "A",
-					"expr": "ifOperStatus{instance=\"192.168.99.11\", ifDescr=~\"GigaEthernet[0-9]\"}",
-					"legendFormat": "{{ifDescr}}",
-					"instant": true
-				}
-			],
 			"fieldConfig": {
 				"defaults": {
 					"color": {
 						"mode": "thresholds"
 					},
+					"mappings": [
+						{
+							"options": {
+								"1": {
+									"color": "green",
+									"index": 0,
+									"text": "UP"
+								},
+								"2": {
+									"color": "red",
+									"index": 1,
+									"text": "DOWN"
+								}
+							},
+							"type": "value"
+						}
+					],
 					"thresholds": {
 						"mode": "absolute",
 						"steps": [
 							{
 								"color": "text",
-								"value": null
+								"value": 0
 							}
 						]
-					},
-					"mappings": [
-						{
-							"type": "value",
-							"options": {
-								"1": {
-									"text": "UP",
-									"color": "green",
-									"index": 0
-								},
-								"2": {
-									"text": "DOWN",
-									"color": "red",
-									"index": 1
-								}
-							}
-						}
-					]
+					}
 				},
 				"overrides": []
 			},
+			"gridPos": {
+				"h": 5,
+				"w": 12,
+				"x": 0,
+				"y": 16
+			},
+			"id": 13,
 			"options": {
 				"colorMode": "background",
 				"graphMode": "none",
 				"justifyMode": "auto",
 				"orientation": "auto",
-				"textMode": "value_and_name",
+				"percentChangeColorMode": "standard",
 				"reduceOptions": {
 					"calcs": ["lastNotNull"],
 					"fields": "",
 					"values": false
+				},
+				"showPercentChange": false,
+				"textMode": "value_and_name",
+				"wideLayout": true
+			},
+			"pluginVersion": "12.3.1",
+			"targets": [
+				{
+					"expr": "ifOperStatus{instance=\"192.168.99.11\", ifDescr=~\"GigaEthernet[0-9]\"}",
+					"instant": true,
+					"legendFormat": "{{ifDescr}}",
+					"refId": "A"
 				}
-			}
+			],
+			"title": "RT01 links",
+			"type": "stat"
 		},
 		{
-			"type": "stat",
-			"id": 14,
-			"title": "RT02 links",
 			"datasource": {
 				"type": "prometheus",
 				"uid": "prometheus"
+			},
+			"fieldConfig": {
+				"defaults": {
+					"color": {
+						"mode": "thresholds"
+					},
+					"mappings": [
+						{
+							"options": {
+								"1": {
+									"color": "green",
+									"index": 0,
+									"text": "UP"
+								},
+								"2": {
+									"color": "red",
+									"index": 1,
+									"text": "DOWN"
+								}
+							},
+							"type": "value"
+						}
+					],
+					"thresholds": {
+						"mode": "absolute",
+						"steps": [
+							{
+								"color": "text",
+								"value": 0
+							}
+						]
+					}
+				},
+				"overrides": []
 			},
 			"gridPos": {
 				"h": 5,
 				"w": 12,
 				"x": 12,
-				"y": 21
+				"y": 16
 			},
-			"targets": [
-				{
-					"refId": "A",
-					"expr": "ifOperStatus{instance=\"192.168.99.12\", ifDescr=~\"GigaEthernet[0-9]\"}",
-					"legendFormat": "{{ifDescr}}",
-					"instant": true
-				}
-			],
-			"fieldConfig": {
-				"defaults": {
-					"color": {
-						"mode": "thresholds"
-					},
-					"thresholds": {
-						"mode": "absolute",
-						"steps": [
-							{
-								"color": "text",
-								"value": null
-							}
-						]
-					},
-					"mappings": [
-						{
-							"type": "value",
-							"options": {
-								"1": {
-									"text": "UP",
-									"color": "green",
-									"index": 0
-								},
-								"2": {
-									"text": "DOWN",
-									"color": "red",
-									"index": 1
-								}
-							}
-						}
-					]
-				},
-				"overrides": []
-			},
+			"id": 14,
 			"options": {
 				"colorMode": "background",
 				"graphMode": "none",
 				"justifyMode": "auto",
 				"orientation": "auto",
-				"textMode": "value_and_name",
+				"percentChangeColorMode": "standard",
 				"reduceOptions": {
 					"calcs": ["lastNotNull"],
 					"fields": "",
 					"values": false
+				},
+				"showPercentChange": false,
+				"textMode": "value_and_name",
+				"wideLayout": true
+			},
+			"pluginVersion": "12.3.1",
+			"targets": [
+				{
+					"expr": "ifOperStatus{instance=\"192.168.99.12\", ifDescr=~\"GigaEthernet[0-9]\"}",
+					"instant": true,
+					"legendFormat": "{{ifDescr}}",
+					"refId": "A"
 				}
-			}
+			],
+			"title": "RT02 links",
+			"type": "stat"
 		},
 		{
-			"type": "stat",
-			"id": 15,
-			"title": "SW01 ports",
 			"datasource": {
 				"type": "prometheus",
 				"uid": "prometheus"
+			},
+			"fieldConfig": {
+				"defaults": {
+					"color": {
+						"mode": "thresholds"
+					},
+					"mappings": [
+						{
+							"options": {
+								"1": {
+									"color": "green",
+									"index": 0,
+									"text": "UP"
+								},
+								"2": {
+									"color": "red",
+									"index": 1,
+									"text": "DOWN"
+								}
+							},
+							"type": "value"
+						}
+					],
+					"thresholds": {
+						"mode": "absolute",
+						"steps": [
+							{
+								"color": "text",
+								"value": 0
+							}
+						]
+					}
+				},
+				"overrides": []
 			},
 			"gridPos": {
 				"h": 6,
 				"w": 24,
 				"x": 0,
-				"y": 26
+				"y": 21
 			},
-			"targets": [
-				{
-					"refId": "A",
-					"expr": "ifOperStatus{instance=\"192.168.99.1\", ifDescr=\"1\"}",
-					"legendFormat": "1",
-					"instant": true
-				},
-				{
-					"refId": "B",
-					"expr": "ifOperStatus{instance=\"192.168.99.1\", ifDescr=\"2\"}",
-					"legendFormat": "2",
-					"instant": true
-				},
-				{
-					"refId": "C",
-					"expr": "ifOperStatus{instance=\"192.168.99.1\", ifDescr=\"3\"}",
-					"legendFormat": "3",
-					"instant": true
-				},
-				{
-					"refId": "D",
-					"expr": "ifOperStatus{instance=\"192.168.99.1\", ifDescr=\"4\"}",
-					"legendFormat": "4",
-					"instant": true
-				},
-				{
-					"refId": "E",
-					"expr": "ifOperStatus{instance=\"192.168.99.1\", ifDescr=\"5\"}",
-					"legendFormat": "5",
-					"instant": true
-				},
-				{
-					"refId": "F",
-					"expr": "ifOperStatus{instance=\"192.168.99.1\", ifDescr=\"6\"}",
-					"legendFormat": "6",
-					"instant": true
-				},
-				{
-					"refId": "G",
-					"expr": "ifOperStatus{instance=\"192.168.99.1\", ifDescr=\"7\"}",
-					"legendFormat": "7",
-					"instant": true
-				},
-				{
-					"refId": "H",
-					"expr": "ifOperStatus{instance=\"192.168.99.1\", ifDescr=\"8\"}",
-					"legendFormat": "8",
-					"instant": true
-				},
-				{
-					"refId": "I",
-					"expr": "ifOperStatus{instance=\"192.168.99.1\", ifDescr=\"9\"}",
-					"legendFormat": "9",
-					"instant": true
-				},
-				{
-					"refId": "J",
-					"expr": "ifOperStatus{instance=\"192.168.99.1\", ifDescr=\"10\"}",
-					"legendFormat": "10",
-					"instant": true
-				},
-				{
-					"refId": "K",
-					"expr": "ifOperStatus{instance=\"192.168.99.1\", ifDescr=\"11\"}",
-					"legendFormat": "11",
-					"instant": true
-				},
-				{
-					"refId": "L",
-					"expr": "ifOperStatus{instance=\"192.168.99.1\", ifDescr=\"12\"}",
-					"legendFormat": "12",
-					"instant": true
-				},
-				{
-					"refId": "M",
-					"expr": "ifOperStatus{instance=\"192.168.99.1\", ifDescr=\"13\"}",
-					"legendFormat": "13",
-					"instant": true
-				},
-				{
-					"refId": "N",
-					"expr": "ifOperStatus{instance=\"192.168.99.1\", ifDescr=\"14\"}",
-					"legendFormat": "14",
-					"instant": true
-				},
-				{
-					"refId": "O",
-					"expr": "ifOperStatus{instance=\"192.168.99.1\", ifDescr=\"15\"}",
-					"legendFormat": "15",
-					"instant": true
-				},
-				{
-					"refId": "P",
-					"expr": "ifOperStatus{instance=\"192.168.99.1\", ifDescr=\"16\"}",
-					"legendFormat": "16",
-					"instant": true
-				},
-				{
-					"refId": "Q",
-					"expr": "ifOperStatus{instance=\"192.168.99.1\", ifDescr=\"17\"}",
-					"legendFormat": "17",
-					"instant": true
-				},
-				{
-					"refId": "R",
-					"expr": "ifOperStatus{instance=\"192.168.99.1\", ifDescr=\"18\"}",
-					"legendFormat": "18",
-					"instant": true
-				},
-				{
-					"refId": "S",
-					"expr": "ifOperStatus{instance=\"192.168.99.1\", ifDescr=\"19\"}",
-					"legendFormat": "19",
-					"instant": true
-				},
-				{
-					"refId": "T",
-					"expr": "ifOperStatus{instance=\"192.168.99.1\", ifDescr=\"20\"}",
-					"legendFormat": "20",
-					"instant": true
-				},
-				{
-					"refId": "U",
-					"expr": "ifOperStatus{instance=\"192.168.99.1\", ifDescr=\"21\"}",
-					"legendFormat": "21",
-					"instant": true
-				},
-				{
-					"refId": "V",
-					"expr": "ifOperStatus{instance=\"192.168.99.1\", ifDescr=\"22\"}",
-					"legendFormat": "22",
-					"instant": true
-				},
-				{
-					"refId": "W",
-					"expr": "ifOperStatus{instance=\"192.168.99.1\", ifDescr=\"23\"}",
-					"legendFormat": "23",
-					"instant": true
-				},
-				{
-					"refId": "X",
-					"expr": "ifOperStatus{instance=\"192.168.99.1\", ifDescr=\"24\"}",
-					"legendFormat": "24",
-					"instant": true
-				},
-				{
-					"refId": "Y",
-					"expr": "ifOperStatus{instance=\"192.168.99.1\", ifDescr=\"25\"}",
-					"legendFormat": "25",
-					"instant": true
-				},
-				{
-					"refId": "Z",
-					"expr": "ifOperStatus{instance=\"192.168.99.1\", ifDescr=\"26\"}",
-					"legendFormat": "26",
-					"instant": true
-				},
-				{
-					"refId": "AA",
-					"expr": "ifOperStatus{instance=\"192.168.99.1\", ifDescr=\"27\"}",
-					"legendFormat": "27",
-					"instant": true
-				},
-				{
-					"refId": "AB",
-					"expr": "ifOperStatus{instance=\"192.168.99.1\", ifDescr=\"28\"}",
-					"legendFormat": "28",
-					"instant": true
-				}
-			],
-			"fieldConfig": {
-				"defaults": {
-					"color": {
-						"mode": "thresholds"
-					},
-					"thresholds": {
-						"mode": "absolute",
-						"steps": [
-							{
-								"color": "text",
-								"value": null
-							}
-						]
-					},
-					"mappings": [
-						{
-							"type": "value",
-							"options": {
-								"1": {
-									"text": "UP",
-									"color": "green",
-									"index": 0
-								},
-								"2": {
-									"text": "DOWN",
-									"color": "red",
-									"index": 1
-								}
-							}
-						}
-					]
-				},
-				"overrides": []
-			},
+			"id": 15,
 			"options": {
 				"colorMode": "background",
 				"graphMode": "none",
 				"justifyMode": "auto",
 				"orientation": "auto",
-				"textMode": "value_and_name",
+				"percentChangeColorMode": "standard",
 				"reduceOptions": {
 					"calcs": ["lastNotNull"],
 					"fields": "",
 					"values": false
+				},
+				"showPercentChange": false,
+				"textMode": "value_and_name",
+				"wideLayout": true
+			},
+			"pluginVersion": "12.3.1",
+			"targets": [
+				{
+					"expr": "ifOperStatus{instance=\"192.168.99.1\", ifDescr=\"1\"}",
+					"instant": true,
+					"legendFormat": "1",
+					"refId": "A"
+				},
+				{
+					"expr": "ifOperStatus{instance=\"192.168.99.1\", ifDescr=\"2\"}",
+					"instant": true,
+					"legendFormat": "2",
+					"refId": "B"
+				},
+				{
+					"expr": "ifOperStatus{instance=\"192.168.99.1\", ifDescr=\"3\"}",
+					"instant": true,
+					"legendFormat": "3",
+					"refId": "C"
+				},
+				{
+					"expr": "ifOperStatus{instance=\"192.168.99.1\", ifDescr=\"4\"}",
+					"instant": true,
+					"legendFormat": "4",
+					"refId": "D"
+				},
+				{
+					"expr": "ifOperStatus{instance=\"192.168.99.1\", ifDescr=\"5\"}",
+					"instant": true,
+					"legendFormat": "5",
+					"refId": "E"
+				},
+				{
+					"expr": "ifOperStatus{instance=\"192.168.99.1\", ifDescr=\"6\"}",
+					"instant": true,
+					"legendFormat": "6",
+					"refId": "F"
+				},
+				{
+					"expr": "ifOperStatus{instance=\"192.168.99.1\", ifDescr=\"7\"}",
+					"instant": true,
+					"legendFormat": "7",
+					"refId": "G"
+				},
+				{
+					"expr": "ifOperStatus{instance=\"192.168.99.1\", ifDescr=\"8\"}",
+					"instant": true,
+					"legendFormat": "8",
+					"refId": "H"
+				},
+				{
+					"expr": "ifOperStatus{instance=\"192.168.99.1\", ifDescr=\"9\"}",
+					"instant": true,
+					"legendFormat": "9",
+					"refId": "I"
+				},
+				{
+					"expr": "ifOperStatus{instance=\"192.168.99.1\", ifDescr=\"10\"}",
+					"instant": true,
+					"legendFormat": "10",
+					"refId": "J"
+				},
+				{
+					"expr": "ifOperStatus{instance=\"192.168.99.1\", ifDescr=\"11\"}",
+					"instant": true,
+					"legendFormat": "11",
+					"refId": "K"
+				},
+				{
+					"expr": "ifOperStatus{instance=\"192.168.99.1\", ifDescr=\"12\"}",
+					"instant": true,
+					"legendFormat": "12",
+					"refId": "L"
+				},
+				{
+					"expr": "ifOperStatus{instance=\"192.168.99.1\", ifDescr=\"13\"}",
+					"instant": true,
+					"legendFormat": "13",
+					"refId": "M"
+				},
+				{
+					"expr": "ifOperStatus{instance=\"192.168.99.1\", ifDescr=\"14\"}",
+					"instant": true,
+					"legendFormat": "14",
+					"refId": "N"
+				},
+				{
+					"expr": "ifOperStatus{instance=\"192.168.99.1\", ifDescr=\"15\"}",
+					"instant": true,
+					"legendFormat": "15",
+					"refId": "O"
+				},
+				{
+					"expr": "ifOperStatus{instance=\"192.168.99.1\", ifDescr=\"16\"}",
+					"instant": true,
+					"legendFormat": "16",
+					"refId": "P"
+				},
+				{
+					"expr": "ifOperStatus{instance=\"192.168.99.1\", ifDescr=\"17\"}",
+					"instant": true,
+					"legendFormat": "17",
+					"refId": "Q"
+				},
+				{
+					"expr": "ifOperStatus{instance=\"192.168.99.1\", ifDescr=\"18\"}",
+					"instant": true,
+					"legendFormat": "18",
+					"refId": "R"
+				},
+				{
+					"expr": "ifOperStatus{instance=\"192.168.99.1\", ifDescr=\"19\"}",
+					"instant": true,
+					"legendFormat": "19",
+					"refId": "S"
+				},
+				{
+					"expr": "ifOperStatus{instance=\"192.168.99.1\", ifDescr=\"20\"}",
+					"instant": true,
+					"legendFormat": "20",
+					"refId": "T"
+				},
+				{
+					"expr": "ifOperStatus{instance=\"192.168.99.1\", ifDescr=\"21\"}",
+					"instant": true,
+					"legendFormat": "21",
+					"refId": "U"
+				},
+				{
+					"expr": "ifOperStatus{instance=\"192.168.99.1\", ifDescr=\"22\"}",
+					"instant": true,
+					"legendFormat": "22",
+					"refId": "V"
+				},
+				{
+					"expr": "ifOperStatus{instance=\"192.168.99.1\", ifDescr=\"23\"}",
+					"instant": true,
+					"legendFormat": "23",
+					"refId": "W"
+				},
+				{
+					"expr": "ifOperStatus{instance=\"192.168.99.1\", ifDescr=\"24\"}",
+					"instant": true,
+					"legendFormat": "24",
+					"refId": "X"
+				},
+				{
+					"expr": "ifOperStatus{instance=\"192.168.99.1\", ifDescr=\"25\"}",
+					"instant": true,
+					"legendFormat": "25",
+					"refId": "Y"
+				},
+				{
+					"expr": "ifOperStatus{instance=\"192.168.99.1\", ifDescr=\"26\"}",
+					"instant": true,
+					"legendFormat": "26",
+					"refId": "Z"
+				},
+				{
+					"expr": "ifOperStatus{instance=\"192.168.99.1\", ifDescr=\"27\"}",
+					"instant": true,
+					"legendFormat": "27",
+					"refId": "AA"
+				},
+				{
+					"expr": "ifOperStatus{instance=\"192.168.99.1\", ifDescr=\"28\"}",
+					"instant": true,
+					"legendFormat": "28",
+					"refId": "AB"
 				}
-			}
+			],
+			"title": "SW01 ports",
+			"type": "stat"
 		},
 		{
-			"type": "row",
-			"id": 16,
-			"title": "traffic",
+			"collapsed": false,
 			"gridPos": {
 				"h": 1,
 				"w": 24,
 				"x": 0,
-				"y": 32
+				"y": 27
 			},
-			"collapsed": false,
-			"panels": []
+			"id": 16,
+			"panels": [],
+			"title": "traffic",
+			"type": "row"
 		},
 		{
-			"type": "stat",
-			"id": 17,
-			"title": "SW01 port traffic total (in + out)",
 			"datasource": {
 				"type": "prometheus",
 				"uid": "prometheus"
 			},
-			"gridPos": {
-				"h": 9,
-				"w": 24,
-				"x": 0,
-				"y": 33
-			},
-			"targets": [
-				{
-					"refId": "A",
-					"expr": "(increase(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"1\"}[$__range]) + increase(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"1\"}[$__range])) > 0",
-					"legendFormat": "1",
-					"instant": true
-				},
-				{
-					"refId": "B",
-					"expr": "(increase(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"2\"}[$__range]) + increase(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"2\"}[$__range])) > 0",
-					"legendFormat": "2",
-					"instant": true
-				},
-				{
-					"refId": "C",
-					"expr": "(increase(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"3\"}[$__range]) + increase(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"3\"}[$__range])) > 0",
-					"legendFormat": "3",
-					"instant": true
-				},
-				{
-					"refId": "D",
-					"expr": "(increase(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"4\"}[$__range]) + increase(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"4\"}[$__range])) > 0",
-					"legendFormat": "4",
-					"instant": true
-				},
-				{
-					"refId": "E",
-					"expr": "(increase(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"5\"}[$__range]) + increase(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"5\"}[$__range])) > 0",
-					"legendFormat": "5",
-					"instant": true
-				},
-				{
-					"refId": "F",
-					"expr": "(increase(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"6\"}[$__range]) + increase(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"6\"}[$__range])) > 0",
-					"legendFormat": "6",
-					"instant": true
-				},
-				{
-					"refId": "G",
-					"expr": "(increase(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"7\"}[$__range]) + increase(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"7\"}[$__range])) > 0",
-					"legendFormat": "7",
-					"instant": true
-				},
-				{
-					"refId": "H",
-					"expr": "(increase(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"8\"}[$__range]) + increase(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"8\"}[$__range])) > 0",
-					"legendFormat": "8",
-					"instant": true
-				},
-				{
-					"refId": "I",
-					"expr": "(increase(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"9\"}[$__range]) + increase(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"9\"}[$__range])) > 0",
-					"legendFormat": "9",
-					"instant": true
-				},
-				{
-					"refId": "J",
-					"expr": "(increase(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"10\"}[$__range]) + increase(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"10\"}[$__range])) > 0",
-					"legendFormat": "10",
-					"instant": true
-				},
-				{
-					"refId": "K",
-					"expr": "(increase(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"11\"}[$__range]) + increase(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"11\"}[$__range])) > 0",
-					"legendFormat": "11",
-					"instant": true
-				},
-				{
-					"refId": "L",
-					"expr": "(increase(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"12\"}[$__range]) + increase(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"12\"}[$__range])) > 0",
-					"legendFormat": "12",
-					"instant": true
-				},
-				{
-					"refId": "M",
-					"expr": "(increase(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"13\"}[$__range]) + increase(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"13\"}[$__range])) > 0",
-					"legendFormat": "13",
-					"instant": true
-				},
-				{
-					"refId": "N",
-					"expr": "(increase(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"14\"}[$__range]) + increase(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"14\"}[$__range])) > 0",
-					"legendFormat": "14",
-					"instant": true
-				},
-				{
-					"refId": "O",
-					"expr": "(increase(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"15\"}[$__range]) + increase(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"15\"}[$__range])) > 0",
-					"legendFormat": "15",
-					"instant": true
-				},
-				{
-					"refId": "P",
-					"expr": "(increase(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"16\"}[$__range]) + increase(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"16\"}[$__range])) > 0",
-					"legendFormat": "16",
-					"instant": true
-				},
-				{
-					"refId": "Q",
-					"expr": "(increase(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"17\"}[$__range]) + increase(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"17\"}[$__range])) > 0",
-					"legendFormat": "17",
-					"instant": true
-				},
-				{
-					"refId": "R",
-					"expr": "(increase(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"18\"}[$__range]) + increase(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"18\"}[$__range])) > 0",
-					"legendFormat": "18",
-					"instant": true
-				},
-				{
-					"refId": "S",
-					"expr": "(increase(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"19\"}[$__range]) + increase(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"19\"}[$__range])) > 0",
-					"legendFormat": "19",
-					"instant": true
-				},
-				{
-					"refId": "T",
-					"expr": "(increase(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"20\"}[$__range]) + increase(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"20\"}[$__range])) > 0",
-					"legendFormat": "20",
-					"instant": true
-				},
-				{
-					"refId": "U",
-					"expr": "(increase(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"21\"}[$__range]) + increase(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"21\"}[$__range])) > 0",
-					"legendFormat": "21",
-					"instant": true
-				},
-				{
-					"refId": "V",
-					"expr": "(increase(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"22\"}[$__range]) + increase(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"22\"}[$__range])) > 0",
-					"legendFormat": "22",
-					"instant": true
-				},
-				{
-					"refId": "W",
-					"expr": "(increase(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"23\"}[$__range]) + increase(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"23\"}[$__range])) > 0",
-					"legendFormat": "23",
-					"instant": true
-				},
-				{
-					"refId": "X",
-					"expr": "(increase(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"24\"}[$__range]) + increase(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"24\"}[$__range])) > 0",
-					"legendFormat": "24",
-					"instant": true
-				},
-				{
-					"refId": "Y",
-					"expr": "(increase(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"25\"}[$__range]) + increase(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"25\"}[$__range])) > 0",
-					"legendFormat": "25",
-					"instant": true
-				},
-				{
-					"refId": "Z",
-					"expr": "(increase(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"26\"}[$__range]) + increase(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"26\"}[$__range])) > 0",
-					"legendFormat": "26",
-					"instant": true
-				},
-				{
-					"refId": "AA",
-					"expr": "(increase(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"27\"}[$__range]) + increase(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"27\"}[$__range])) > 0",
-					"legendFormat": "27",
-					"instant": true
-				},
-				{
-					"refId": "AB",
-					"expr": "(increase(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"28\"}[$__range]) + increase(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"28\"}[$__range])) > 0",
-					"legendFormat": "28",
-					"instant": true
-				}
-			],
 			"fieldConfig": {
 				"defaults": {
-					"unit": "decbytes",
-					"min": 0,
-					"decimals": 1,
 					"color": {
-						"mode": "fixed",
-						"fixedColor": "blue"
+						"mode": "palette-classic"
 					},
-					"mappings": []
+					"custom": {
+						"drawStyle": "bars",
+						"fillOpacity": 80,
+						"lineInterpolation": "linear",
+						"lineWidth": 1,
+						"showPoints": "never",
+						"spanNulls": false,
+						"stacking": {
+							"group": "A",
+							"mode": "normal"
+						}
+					},
+					"decimals": 1,
+					"mappings": [],
+					"min": 0,
+					"thresholds": {
+						"mode": "absolute",
+						"steps": [
+							{
+								"color": "green",
+								"value": 0
+							}
+						]
+					},
+					"unit": "decbytes"
 				},
 				"overrides": []
-			},
-			"options": {
-				"colorMode": "background",
-				"graphMode": "none",
-				"justifyMode": "auto",
-				"orientation": "auto",
-				"textMode": "value_and_name",
-				"reduceOptions": {
-					"calcs": ["lastNotNull"],
-					"fields": "",
-					"values": false
-				}
-			}
-		},
-		{
-			"type": "bargauge",
-			"id": 18,
-			"title": "top flows (total)",
-			"datasource": {
-				"type": "prometheus",
-				"uid": "prometheus"
 			},
 			"gridPos": {
 				"h": 8,
 				"w": 24,
 				"x": 0,
-				"y": 42
+				"y": 28
 			},
+			"id": 19,
+			"options": {
+				"legend": {
+					"calcs": ["sum"],
+					"displayMode": "table",
+					"placement": "right",
+					"showLegend": true
+				},
+				"tooltip": {
+					"mode": "multi",
+					"sort": "desc"
+				}
+			},
+			"pluginVersion": "12.3.1",
 			"targets": [
 				{
-					"refId": "A",
-					"expr": "topk(10, sum_over_time(sflow_ip_src_dst_bps[$__range]) * $sflow_scrape_interval / 8 > 0)",
-					"legendFormat": "{{ipsource}} -> {{ipdestination}}",
-					"instant": true
+					"expr": "(increase(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=~\"[1-9]|1[0-9]|2[0-8]\"}[$__interval]) + increase(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=~\"[1-9]|1[0-9]|2[0-8]\"}[$__interval])) > 0",
+					"instant": false,
+					"interval": "5m",
+					"legendFormat": "{{ifDescr}}",
+					"range": true,
+					"refId": "A"
 				}
 			],
+			"title": "SW01 port traffic (in + out)",
+			"type": "timeseries"
+		},
+		{
+			"datasource": {
+				"type": "prometheus",
+				"uid": "prometheus"
+			},
 			"fieldConfig": {
 				"defaults": {
-					"unit": "decbytes",
-					"min": 0,
 					"color": {
-						"mode": "fixed",
-						"fixedColor": "blue"
+						"fixedColor": "blue",
+						"mode": "fixed"
 					},
-					"mappings": []
+					"decimals": 1,
+					"mappings": [],
+					"min": 0,
+					"thresholds": {
+						"mode": "absolute",
+						"steps": [
+							{
+								"color": "green",
+								"value": 0
+							},
+							{
+								"color": "red",
+								"value": 80
+							}
+						]
+					},
+					"unit": "decbytes"
 				},
 				"overrides": []
 			},
+			"gridPos": {
+				"h": 5,
+				"w": 24,
+				"x": 0,
+				"y": 36
+			},
+			"id": 17,
 			"options": {
-				"displayMode": "basic",
-				"orientation": "horizontal",
-				"showUnfilled": true,
-				"valueMode": "text",
+				"colorMode": "background",
+				"graphMode": "none",
+				"justifyMode": "auto",
+				"orientation": "vertical",
+				"percentChangeColorMode": "standard",
 				"reduceOptions": {
 					"calcs": ["lastNotNull"],
 					"fields": "",
 					"values": false
 				},
+				"showPercentChange": false,
+				"textMode": "value_and_name",
+				"wideLayout": true
+			},
+			"pluginVersion": "12.3.1",
+			"targets": [
+				{
+					"expr": "(increase(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"1\"}[$__range]) + increase(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"1\"}[$__range])) > 0",
+					"instant": true,
+					"legendFormat": "1",
+					"refId": "A"
+				},
+				{
+					"expr": "(increase(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"2\"}[$__range]) + increase(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"2\"}[$__range])) > 0",
+					"instant": true,
+					"legendFormat": "2",
+					"refId": "B"
+				},
+				{
+					"expr": "(increase(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"3\"}[$__range]) + increase(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"3\"}[$__range])) > 0",
+					"instant": true,
+					"legendFormat": "3",
+					"refId": "C"
+				},
+				{
+					"expr": "(increase(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"4\"}[$__range]) + increase(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"4\"}[$__range])) > 0",
+					"instant": true,
+					"legendFormat": "4",
+					"refId": "D"
+				},
+				{
+					"expr": "(increase(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"5\"}[$__range]) + increase(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"5\"}[$__range])) > 0",
+					"instant": true,
+					"legendFormat": "5",
+					"refId": "E"
+				},
+				{
+					"expr": "(increase(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"6\"}[$__range]) + increase(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"6\"}[$__range])) > 0",
+					"instant": true,
+					"legendFormat": "6",
+					"refId": "F"
+				},
+				{
+					"expr": "(increase(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"7\"}[$__range]) + increase(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"7\"}[$__range])) > 0",
+					"instant": true,
+					"legendFormat": "7",
+					"refId": "G"
+				},
+				{
+					"expr": "(increase(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"8\"}[$__range]) + increase(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"8\"}[$__range])) > 0",
+					"instant": true,
+					"legendFormat": "8",
+					"refId": "H"
+				},
+				{
+					"expr": "(increase(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"9\"}[$__range]) + increase(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"9\"}[$__range])) > 0",
+					"instant": true,
+					"legendFormat": "9",
+					"refId": "I"
+				},
+				{
+					"expr": "(increase(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"10\"}[$__range]) + increase(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"10\"}[$__range])) > 0",
+					"instant": true,
+					"legendFormat": "10",
+					"refId": "J"
+				},
+				{
+					"expr": "(increase(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"11\"}[$__range]) + increase(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"11\"}[$__range])) > 0",
+					"instant": true,
+					"legendFormat": "11",
+					"refId": "K"
+				},
+				{
+					"expr": "(increase(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"12\"}[$__range]) + increase(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"12\"}[$__range])) > 0",
+					"instant": true,
+					"legendFormat": "12",
+					"refId": "L"
+				},
+				{
+					"expr": "(increase(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"13\"}[$__range]) + increase(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"13\"}[$__range])) > 0",
+					"instant": true,
+					"legendFormat": "13",
+					"refId": "M"
+				},
+				{
+					"expr": "(increase(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"14\"}[$__range]) + increase(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"14\"}[$__range])) > 0",
+					"instant": true,
+					"legendFormat": "14",
+					"refId": "N"
+				},
+				{
+					"expr": "(increase(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"15\"}[$__range]) + increase(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"15\"}[$__range])) > 0",
+					"instant": true,
+					"legendFormat": "15",
+					"refId": "O"
+				},
+				{
+					"expr": "(increase(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"16\"}[$__range]) + increase(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"16\"}[$__range])) > 0",
+					"instant": true,
+					"legendFormat": "16",
+					"refId": "P"
+				},
+				{
+					"expr": "(increase(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"17\"}[$__range]) + increase(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"17\"}[$__range])) > 0",
+					"instant": true,
+					"legendFormat": "17",
+					"refId": "Q"
+				},
+				{
+					"expr": "(increase(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"18\"}[$__range]) + increase(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"18\"}[$__range])) > 0",
+					"instant": true,
+					"legendFormat": "18",
+					"refId": "R"
+				},
+				{
+					"expr": "(increase(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"19\"}[$__range]) + increase(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"19\"}[$__range])) > 0",
+					"instant": true,
+					"legendFormat": "19",
+					"refId": "S"
+				},
+				{
+					"expr": "(increase(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"20\"}[$__range]) + increase(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"20\"}[$__range])) > 0",
+					"instant": true,
+					"legendFormat": "20",
+					"refId": "T"
+				},
+				{
+					"expr": "(increase(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"21\"}[$__range]) + increase(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"21\"}[$__range])) > 0",
+					"instant": true,
+					"legendFormat": "21",
+					"refId": "U"
+				},
+				{
+					"expr": "(increase(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"22\"}[$__range]) + increase(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"22\"}[$__range])) > 0",
+					"instant": true,
+					"legendFormat": "22",
+					"refId": "V"
+				},
+				{
+					"expr": "(increase(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"23\"}[$__range]) + increase(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"23\"}[$__range])) > 0",
+					"instant": true,
+					"legendFormat": "23",
+					"refId": "W"
+				},
+				{
+					"expr": "(increase(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"24\"}[$__range]) + increase(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"24\"}[$__range])) > 0",
+					"instant": true,
+					"legendFormat": "24",
+					"refId": "X"
+				},
+				{
+					"expr": "(increase(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"25\"}[$__range]) + increase(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"25\"}[$__range])) > 0",
+					"instant": true,
+					"legendFormat": "25",
+					"refId": "Y"
+				},
+				{
+					"expr": "(increase(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"26\"}[$__range]) + increase(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"26\"}[$__range])) > 0",
+					"instant": true,
+					"legendFormat": "26",
+					"refId": "Z"
+				},
+				{
+					"expr": "(increase(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"27\"}[$__range]) + increase(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"27\"}[$__range])) > 0",
+					"instant": true,
+					"legendFormat": "27",
+					"refId": "AA"
+				},
+				{
+					"expr": "(increase(ifHCInOctets{instance=\"192.168.99.1\", ifDescr=\"28\"}[$__range]) + increase(ifHCOutOctets{instance=\"192.168.99.1\", ifDescr=\"28\"}[$__range])) > 0",
+					"instant": true,
+					"legendFormat": "28",
+					"refId": "AB"
+				}
+			],
+			"title": "SW01 port traffic total (in + out)",
+			"type": "stat"
+		},
+		{
+			"datasource": {
+				"type": "prometheus",
+				"uid": "prometheus"
+			},
+			"fieldConfig": {
+				"defaults": {
+					"color": {
+						"fixedColor": "blue",
+						"mode": "fixed"
+					},
+					"mappings": [],
+					"min": 0,
+					"thresholds": {
+						"mode": "absolute",
+						"steps": [
+							{
+								"color": "green",
+								"value": 0
+							},
+							{
+								"color": "red",
+								"value": 80
+							}
+						]
+					},
+					"unit": "decbytes"
+				},
+				"overrides": []
+			},
+			"gridPos": {
+				"h": 8,
+				"w": 24,
+				"x": 0,
+				"y": 41
+			},
+			"id": 18,
+			"options": {
+				"displayMode": "basic",
+				"legend": {
+					"calcs": [],
+					"displayMode": "list",
+					"placement": "bottom",
+					"showLegend": false
+				},
+				"maxVizHeight": 300,
 				"minVizHeight": 24,
-				"minVizWidth": 8
-			}
+				"minVizWidth": 8,
+				"namePlacement": "auto",
+				"orientation": "horizontal",
+				"reduceOptions": {
+					"calcs": ["lastNotNull"],
+					"fields": "",
+					"values": false
+				},
+				"showUnfilled": true,
+				"sizing": "auto",
+				"valueMode": "text"
+			},
+			"pluginVersion": "12.3.1",
+			"targets": [
+				{
+					"expr": "topk(10, sum_over_time(sflow_ip_src_dst_bps[$__range]) * $sflow_scrape_interval / 8 > 0)",
+					"instant": true,
+					"legendFormat": "{{ipsource}} -> {{ipdestination}}",
+					"refId": "A"
+				}
+			],
+			"title": "top flows (total)",
+			"type": "bargauge"
 		}
 	],
+	"preload": false,
+	"refresh": "30s",
+	"schemaVersion": 42,
+	"tags": [],
 	"templating": {
 		"list": [
 			{
-				"type": "constant",
-				"name": "sflow_scrape_interval",
-				"label": "sflow scrape interval (s)",
-				"query": "15",
-				"hide": 2,
-				"skipUrlSync": true,
 				"current": {
 					"text": "15",
 					"value": "15"
-				}
+				},
+				"hide": 2,
+				"label": "sflow scrape interval (s)",
+				"name": "sflow_scrape_interval",
+				"query": "15",
+				"skipUrlSync": true,
+				"type": "constant"
 			}
 		]
-	}
+	},
+	"time": {
+		"from": "now-6h",
+		"to": "now"
+	},
+	"timepicker": {},
+	"timezone": "browser",
+	"title": "homelab monitoring",
+	"uid": "homelab",
+	"version": 26
 }

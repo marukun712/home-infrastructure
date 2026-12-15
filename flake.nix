@@ -40,6 +40,7 @@
           snmp-exporter = render ./k8s/snmp-exporter.nix;
           sflow-rt = render ./k8s/sflow-rt.nix;
           deadman = render ./k8s/deadman.nix;
+          uptime-kuma = render ./k8s/uptime-kuma.nix;
           netbird-tf = terranix.lib.terranixConfiguration {
             inherit pkgs;
             modules = [ ./tf/netbird.nix ];

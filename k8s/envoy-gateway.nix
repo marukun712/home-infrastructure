@@ -84,7 +84,10 @@ in
   };
 
   kubernetes.resources.gateways.public = {
-    metadata.namespace = "web";
+    metadata = {
+      namespace = "web";
+      annotations."cert-manager.io/cluster-issuer" = "letsencrypt";
+    };
     spec = {
       gatewayClassName = "envoy";
       listeners = [
@@ -92,12 +95,36 @@ in
           name = "http";
           protocol = "HTTP";
           port = 80;
+          allowedRoutes.namespaces.from = "All";
         }
         {
           name = "tls";
           protocol = "TLS";
           port = 443;
+          hostname = "syakechan.maril.blue";
           tls.mode = "Passthrough";
+        }
+        {
+          name = "status";
+          protocol = "HTTPS";
+          port = 443;
+          hostname = "status.maril.blue";
+          tls = {
+            mode = "Terminate";
+            certificateRefs = [ { name = "status-tls"; } ];
+          };
+          allowedRoutes.namespaces.from = "All";
+        }
+        {
+          name = "ll-status";
+          protocol = "HTTPS";
+          port = 443;
+          hostname = "ll-status.maril.blue";
+          tls = {
+            mode = "Terminate";
+            certificateRefs = [ { name = "ll-status-tls"; } ];
+          };
+          allowedRoutes.namespaces.from = "All";
         }
       ];
     };

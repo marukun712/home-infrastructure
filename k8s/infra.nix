@@ -32,6 +32,15 @@ in
   kubenix.project = "my-cluster";
   kubernetes.version = "1.37";
 
+  kubernetes.customTypes = [
+    {
+      group = "cert-manager.io";
+      version = "v1";
+      kind = "ClusterIssuer";
+      attrName = "clusterissuers";
+    }
+  ];
+
   kubernetes.resources.namespaces = {
     local-path-storage.metadata.labels = {
       "pod-security.kubernetes.io/enforce" = "privileged";
@@ -63,6 +72,31 @@ in
     chart = certManagerChart;
     namespace = "cert-manager";
     overrideNamespace = false;
-    values.crds.enabled = true;
+    values = {
+      crds.enabled = true;
+      config.gatewayAPI.enabled = true;
+    };
+  };
+
+  kubernetes.resources.clusterissuers.letsencrypt = {
+    spec.acme = {
+      server = "https://acme-v02.api.letsencrypt.org/directory";
+      email = "contact@maril.blue";
+      privateKeySecretRef.name = "letsencrypt-key";
+      solvers = [
+        {
+          http01.gatewayHTTPRoute = {
+            serviceType = "ClusterIP";
+            parentRefs = [
+              {
+                kind = "Gateway";
+                name = "public";
+                namespace = "web";
+              }
+            ];
+          };
+        }
+      ];
+    };
   };
 }

@@ -61,7 +61,7 @@ in
             - source_labels: [__param_target]
               target_label: instance
             - target_label: __address__
-              replacement: snmp-exporter.monitoring.svc.cluster.local:9116
+              replacement: snmp-exporter-prometheus-snmp-exporter.monitoring.svc.cluster.local:9116
 
         - job_name: snmp-procurve
           scrape_interval: 15s
@@ -78,7 +78,7 @@ in
             - source_labels: [__param_target]
               target_label: instance
             - target_label: __address__
-              replacement: snmp-exporter.monitoring.svc.cluster.local:9116
+              replacement: snmp-exporter-prometheus-snmp-exporter.monitoring.svc.cluster.local:9116
 
         - job_name: sflow-rt-flows
           scrape_interval: 15s
