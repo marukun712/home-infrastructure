@@ -72,8 +72,16 @@ in
           namespace = "web";
           sectionName = "ll-status";
         }
+        {
+          name = "public";
+          namespace = "web";
+          sectionName = "ll-status-academy";
+        }
       ];
-      hostnames = [ "ll-status.maril.blue" ];
+      hostnames = [
+        "ll-status.maril.blue"
+        "status.lovelive-academy.com"
+      ];
       rules = [
         {
           backendRefs = [
@@ -100,6 +108,7 @@ in
       hostnames = [
         "status.maril.blue"
         "ll-status.maril.blue"
+        "status.lovelive-academy.com"
       ];
       rules = [
         {

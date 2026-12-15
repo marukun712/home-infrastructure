@@ -126,6 +126,17 @@ in
           };
           allowedRoutes.namespaces.from = "All";
         }
+        {
+          name = "ll-status-academy";
+          protocol = "HTTPS";
+          port = 443;
+          hostname = "status.lovelive-academy.com";
+          tls = {
+            mode = "Terminate";
+            certificateRefs = [ { name = "ll-status-tls"; } ];
+          };
+          allowedRoutes.namespaces.from = "All";
+        }
       ];
     };
   };
