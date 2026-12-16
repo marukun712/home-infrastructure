@@ -378,6 +378,12 @@
 					"refId": "A"
 				},
 				{
+					"expr": "min(kube_deployment_status_replicas_ready{namespace=\"monitoring\", deployment=\"deadman\"}) >= bool 1",
+					"instant": true,
+					"legendFormat": "deadman",
+					"refId": "B"
+				},
+				{
 					"expr": "min(kube_deployment_status_replicas_ready{namespace=\"envoy-gateway-system\"}) >= bool 1",
 					"instant": true,
 					"legendFormat": "envoy-gateway",
@@ -424,6 +430,12 @@
 					"instant": true,
 					"legendFormat": "snmp-exporter",
 					"refId": "K"
+				},
+				{
+					"expr": "min(kube_deployment_status_replicas_ready{namespace=\"uptime-kuma\"} or kube_statefulset_status_replicas_ready{namespace=\"uptime-kuma\"}) >= bool 1",
+					"instant": true,
+					"legendFormat": "uptime-kuma",
+					"refId": "L"
 				}
 			],
 			"title": "service status",
