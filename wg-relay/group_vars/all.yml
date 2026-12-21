@@ -10,6 +10,8 @@ wg_forwards:
   - protocol: tcp
     port: 443
     target_port: 30443
+  - protocol: tcp
+    port: 5060
   - protocol: udp
     port: 5060
   - protocol: tcp
