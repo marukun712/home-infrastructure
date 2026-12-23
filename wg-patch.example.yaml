@@ -10,7 +10,6 @@ apiVersion: v1alpha1
 kind: WireguardConfig
 name: wg0
 privateKey: PUT_CLUSTER_PRIVATE_KEY_HERE
-mtu: 1280
 addresses:
   - address: 10.10.0.2/24
 peers:
@@ -18,4 +17,13 @@ peers:
     endpoint: 160.236.116.21:51820
     persistentKeepaliveInterval: 25s
     allowedIPs:
-      - 10.10.0.0/24
+      - 0.0.0.0/0
+routes:
+  - gateway: 10.10.0.1
+    table: "100"
+---
+apiVersion: v1alpha1
+kind: RoutingRuleConfig
+name: "1000"
+src: 10.10.0.2/32
+table: "100"

@@ -16,7 +16,11 @@ in
   kubenix.project = "my-cluster";
   kubernetes.version = "1.37";
 
-  kubernetes.resources.namespaces.envoy-gateway-system = { };
+  kubernetes.resources.namespaces.envoy-gateway-system.metadata.labels = {
+    "pod-security.kubernetes.io/enforce" = "privileged";
+    "pod-security.kubernetes.io/audit" = "privileged";
+    "pod-security.kubernetes.io/warn" = "privileged";
+  };
 
   kubernetes.customTypes = [
     {
@@ -46,25 +50,20 @@ in
     includeCRDs = true;
   };
 
-  kubernetes.resources.envoyproxies.node-port = {
+  kubernetes.resources.envoyproxies.host-network = {
     metadata.namespace = "envoy-gateway-system";
     spec.provider = {
       type = "Kubernetes";
-      kubernetes.envoyService = {
-        type = "NodePort";
-        patch = {
-          type = "StrategicMerge";
-          value.spec = {
-            ports = [
-              {
-                port = 80;
-                nodePort = 30080;
-              }
-              {
-                port = 443;
-                nodePort = 30443;
-              }
-            ];
+      kubernetes = {
+        envoyService.type = "ClusterIP";
+        envoyDeployment = {
+          strategy.type = "Recreate";
+          patch = {
+            type = "StrategicMerge";
+            value.spec.template.spec = {
+              hostNetwork = true;
+              dnsPolicy = "ClusterFirstWithHostNet";
+            };
           };
         };
       };
@@ -77,7 +76,7 @@ in
       parametersRef = {
         group = "gateway.envoyproxy.io";
         kind = "EnvoyProxy";
-        name = "node-port";
+        name = "host-network";
         namespace = "envoy-gateway-system";
       };
     };

@@ -112,22 +112,7 @@ wg-relay/inventory.iniにVMのipを入れる
 160.236.116.21 ansible_user=mni-user
 ```
 
-転送するポートはwg-relay/group_vars/all.ymlのwg_forwardsで指定する。クラスタ側のEnvoyはNodePortで受ける
-
-```yaml
-wg_forwards:
-  - protocol: tcp
-    port: 80
-    target_port: 30080
-```
-
-target_portを省略すると宛先ポートを変えずに転送する。start:endと書くと範囲指定も可能
-
-```yaml
-wg_forwards:
-  - protocol: udp
-    port: "10000:10800"
-```
+転送するポートはwg-relay/templates/nftables.conf.j2で設定。
 
 クラスタ用の鍵生成
 

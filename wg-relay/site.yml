@@ -5,7 +5,7 @@
   tasks:
     - name: Install WireGuard
       ansible.builtin.apt:
-        name: [wireguard, iptables]
+        name: [wireguard, nftables]
         state: present
         update_cache: true
 
@@ -39,6 +39,19 @@
         mode: "0600"
       notify: Restart WireGuard
 
+    - name: Write nftables.conf
+      ansible.builtin.template:
+        src: templates/nftables.conf.j2
+        dest: /etc/nftables.conf
+        mode: "0755"
+      notify: Reload nftables
+
+    - name: Enable nftables
+      ansible.builtin.service:
+        name: nftables
+        state: started
+        enabled: true
+
     - name: Enable wg-quick
       ansible.builtin.service:
         name: wg-quick@wg0
@@ -59,6 +72,11 @@
   handlers:
     - name: Apply sysctl
       ansible.builtin.command: sysctl --system
+
+    - name: Reload nftables
+      ansible.builtin.service:
+        name: nftables
+        state: reloaded
 
     - name: Restart WireGuard
       ansible.builtin.service:

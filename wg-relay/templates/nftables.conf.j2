@@ -1,0 +1,15 @@
+#!/usr/sbin/nft -f
+
+flush ruleset
+
+table ip wg_relay {
+    chain prerouting {
+        type nat hook prerouting priority dstnat;
+        iifname "{{ ansible_facts["default_ipv4"]["interface"] }}" tcp dport 80 dnat to {{ wg_cluster_address }}:10080
+        iifname "{{ ansible_facts["default_ipv4"]["interface"] }}" tcp dport 443 dnat to {{ wg_cluster_address }}:10443
+        iifname "{{ ansible_facts["default_ipv4"]["interface"] }}" tcp dport 5060 dnat to {{ wg_cluster_address }}
+        iifname "{{ ansible_facts["default_ipv4"]["interface"] }}" udp dport 5060 dnat to {{ wg_cluster_address }}
+        iifname "{{ ansible_facts["default_ipv4"]["interface"] }}" tcp dport 5061 dnat to {{ wg_cluster_address }}
+        iifname "{{ ansible_facts["default_ipv4"]["interface"] }}" udp dport 10000-10800 dnat to {{ wg_cluster_address }}
+    }
+}
