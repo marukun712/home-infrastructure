@@ -47,6 +47,7 @@ kubectl get nodes
 kubectl -n monitoring create secret generic grafana-admin --from-literal=admin-user=admin --from-literal=admin-password=
 kubectl -n immich create secret generic immich-db --from-literal=password=
 kubectl -n netbird create secret generic netbird-mgmt-api-key --from-literal=NB_API_KEY=$(cat netbird-pat)
+kubectl -n nijiiro create secret generic nijiiro --from-literal=REPO_SIGNING_KEY= --from-literal=ADMIN_PASSWORD=
 ```
 
 ```bash
@@ -183,6 +184,7 @@ kubernetes.resources.httproutes.<name> = {
 | Uptime Kuma      | https://status.maril.blue                              | uptime-kuma       | uptime-kuma |
 | Uptime Kuma (LL) | https://ll-status.maril.blue                           | ll-uptime-kuma    | uptime-kuma |
 | MikoPBX          | https://mikopbx.mikopbx.syakechan.internal             | mikopbx           | mikopbx     |
+| nijiiro          | https://nijiiro.maril.blue                             | nijiiro           | nijiiro     |
 
 NetBird公開を増やすときはそのサービスのファイルにNetworkResourceを追加する
 

@@ -41,6 +41,7 @@
           sflow-rt = render ./k8s/sflow-rt.nix;
           deadman = render ./k8s/deadman.nix;
           uptime-kuma = render ./k8s/uptime-kuma.nix;
+          nijiiro = render ./k8s/nijiiro.nix;
           netbird-tf = terranix.lib.terranixConfiguration {
             inherit pkgs;
             modules = [ ./tf/netbird.nix ];

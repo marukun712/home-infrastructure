@@ -136,6 +136,17 @@ in
           };
           allowedRoutes.namespaces.from = "All";
         }
+        {
+          name = "nijiiro";
+          protocol = "HTTPS";
+          port = 443;
+          hostname = "nijiiro.maril.blue";
+          tls = {
+            mode = "Terminate";
+            certificateRefs = [ { name = "nijiiro-tls"; } ];
+          };
+          allowedRoutes.namespaces.from = "All";
+        }
       ];
     };
   };
