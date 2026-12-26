@@ -3,8 +3,8 @@ let
   operatorChart = kubenix.lib.helm.fetch {
     chart = "netbird-operator";
     chartUrl = "oci://ghcr.io/netbirdio/helm-charts/netbird-operator";
-    version = "0.9.0";
-    sha256 = "sha256-gn7ixSrmFExR+FJOKJCuRcgd80kWneal8Sju/i8MHJc=";
+    version = "0.10.0";
+    sha256 = "sha256-V1H8p+Xmi3xjLO472kZ+ro1/4xuiZcn9/gtNIwnc4mA=";
   };
 in
 {

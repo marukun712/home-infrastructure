@@ -50,7 +50,7 @@
           hostNetwork = true;
           dnsPolicy = "ClusterFirstWithHostNet";
           containers.mikopbx = {
-            image = "ghcr.io/mikopbx/mikopbx:2026.5.6";
+            image = "ghcr.io/mikopbx/mikopbx:2026.11.1";
             command = [ "/sbin/docker-entrypoint" ];
             tty = true;
             ports = [

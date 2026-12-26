@@ -3,8 +3,8 @@ let
   uptimeKumaChart = kubenix.lib.helm.fetch {
     repo = "https://helm.irsigler.cloud";
     chart = "uptime-kuma";
-    version = "4.2.0";
-    sha256 = "sha256-vakbsPFVlRuqxrfBGU/x/bjufYmcFHP0vCkBmrDN1ss=";
+    version = "4.3.0";
+    sha256 = "sha256-udX5tJGZ1agIXg85KM9O3W5gENQS3M4n0sUqveNlBiA=";
   };
 in
 {

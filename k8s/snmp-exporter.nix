@@ -3,8 +3,8 @@ let
   snmpExporterChart = kubenix.lib.helm.fetch {
     repo = "https://prometheus-community.github.io/helm-charts";
     chart = "prometheus-snmp-exporter";
-    version = "9.21.1";
-    sha256 = "sha256-rjtZMrW4iEPct1QGCpiYhBZfOwR4/ZZG36n6h9r6qA4=";
+    version = "9.22.0";
+    sha256 = "sha256-yshcYlmd8dqH+Z0GTamOR5MU3bwIfS0z80OvIDw+sBw=";
   };
 in
 {

@@ -8,8 +8,8 @@ let
   prometheusChart = kubenix.lib.helm.fetch {
     repo = "https://prometheus-community.github.io/helm-charts";
     chart = "prometheus";
-    version = "29.47.2";
-    sha256 = "sha256-6ro1K+ryqrNyo4uq2BQJ/BMVVfSsDSHRuWd5/dZ1gr4=";
+    version = "31.3.1";
+    sha256 = "sha256-MXmCFPSrMHIgvGda7QN43Qe7MBVayi2q9FFoyM3XR1M=";
   };
 in
 {

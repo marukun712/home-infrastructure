@@ -3,8 +3,8 @@ let
   gatewayChart = kubenix.lib.helm.fetch {
     chart = "gateway-helm";
     chartUrl = "oci://docker.io/envoyproxy/gateway-helm";
-    version = "1.10.0";
-    sha256 = "sha256-y6fx1Q9FgO6UUAY245XGKoPkn4Acmg6bGPFbFfu1g4o=";
+    version = "1.10.1";
+    sha256 = "sha256-qJmKZwxnPMn8gnToo1Oqie/2ITSimuiy4DdOyY7jDGk=";
   };
 in
 {

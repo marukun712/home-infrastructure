@@ -9,8 +9,8 @@ let
   lppSrc = pkgs.fetchFromGitHub {
     owner = "rancher";
     repo = "local-path-provisioner";
-    rev = "v0.0.37";
-    hash = "sha256-H/YuDKAXmh8TpkSuIo/v1v12mxmO2qWOCB638PSdLEs=";
+    rev = "v0.0.39";
+    hash = "sha256-gBE/PTr6ZB/S8ifiK9VrofjtUFQcCQVU8Qew/csPVVg=";
   };
   lppChart = pkgs.runCommand "local-path-provisioner-chart" { } ''
     cp -r ${lppSrc}/deploy/chart/local-path-provisioner $out
@@ -19,8 +19,8 @@ let
   certManagerChart = kubenix.lib.helm.fetch {
     repo = "https://charts.jetstack.io";
     chart = "cert-manager";
-    version = "v1.21.3";
-    sha256 = "sha256-kjGAYWkePhiNrUUdpesTcGa9jlpFk1/gZs8sztLElRw=";
+    version = "v1.22.0";
+    sha256 = "sha256-wYVQXFLx1hxiNo70Q5FojZ4TEjRYM54swDegXXjJ0f0=";
   };
 in
 {

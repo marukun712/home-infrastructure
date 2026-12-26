@@ -1,10 +1,10 @@
 { kubenix, ... }:
 let
   immichChart = kubenix.lib.helm.fetch {
-    repo = "https://immich-app.github.io/immich-charts";
     chart = "immich";
-    version = "0.12.0";
-    sha256 = "sha256-Lfx0JwdG65oTeql/qEBF6OOgqYw9AMU+uEdI0Yi5fuQ=";
+    chartUrl = "oci://ghcr.io/immich-app/immich-charts/immich";
+    version = "0.14.0";
+    sha256 = "sha256-+3CgspyHhIQqZsoSpYGa4M0M5psZWqTcXN1M7vzn6DU=";
   };
 in
 {
@@ -53,7 +53,7 @@ in
         metadata.labels.app = "immich-postgres";
         spec = {
           containers.postgres = {
-            image = "ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0";
+            image = "ghcr.io/immich-app/postgres:14-vectorchord1.1.1-pgvector0.8.7";
             env = [
               {
                 name = "POSTGRES_USER";
