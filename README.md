@@ -50,6 +50,12 @@ kubectl -n netbird create secret generic netbird-mgmt-api-key --from-literal=NB_
 kubectl -n nijiiro create secret generic nijiiro --from-literal=REPO_SIGNING_KEY= --from-literal=ADMIN_PASSWORD=
 ```
 
+RustPBXの管理パスワード設定
+
+```bash
+kubectl -n rustpbx exec deploy/rustpbx -- /app/rustpbx --conf /etc/rustpbx/config.toml --super-username admin --super-password <password>
+```
+
 ```bash
 kubectl apply --server-side -f out/<service>
 ```
@@ -183,7 +189,7 @@ kubernetes.resources.httproutes.<name> = {
 | NetBird 管理画面 | https://netbird.maril.blue                             | -                 | -           |
 | Uptime Kuma      | https://status.maril.blue                              | uptime-kuma       | uptime-kuma |
 | Uptime Kuma (LL) | https://ll-status.maril.blue                           | ll-uptime-kuma    | uptime-kuma |
-| MikoPBX          | https://mikopbx.mikopbx.syakechan.internal             | mikopbx           | mikopbx     |
+| RustPBX          | http://rustpbx.rustpbx.syakechan.internal/console      | rustpbx           | rustpbx     |
 | nijiiro          | https://nijiiro.maril.blue                             | nijiiro           | nijiiro     |
 
 NetBird公開を増やすときはそのサービスのファイルにNetworkResourceを追加する

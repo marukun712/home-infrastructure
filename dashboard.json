@@ -402,10 +402,10 @@
 					"refId": "E"
 				},
 				{
-					"expr": "min(kube_deployment_status_replicas_ready{namespace=\"mikopbx\"}) >= bool 1",
+					"expr": "min(kube_deployment_status_replicas_ready{namespace=~\"cert-manager|local-path-storage\"}) >= bool 1",
 					"instant": true,
-					"legendFormat": "mikopbx",
-					"refId": "G"
+					"legendFormat": "infra",
+					"refId": "F"
 				},
 				{
 					"expr": "min(kube_deployment_status_replicas_ready{namespace=\"netbird\"}) >= bool 1",
@@ -414,10 +414,22 @@
 					"refId": "H"
 				},
 				{
+					"expr": "min(kube_deployment_status_replicas_ready{namespace=\"nijiiro\"}) >= bool 1",
+					"instant": true,
+					"legendFormat": "nijiiro",
+					"refId": "M"
+				},
+				{
 					"expr": "min(kube_deployment_status_replicas_ready{namespace=\"monitoring\", deployment=~\"prometheus-.*\"} or kube_statefulset_status_replicas_ready{namespace=\"monitoring\"} or kube_daemonset_status_number_ready{namespace=\"monitoring\"}) >= bool 1",
 					"instant": true,
 					"legendFormat": "prometheus",
 					"refId": "I"
+				},
+				{
+					"expr": "min(kube_deployment_status_replicas_ready{namespace=\"rustpbx\"}) >= bool 1",
+					"instant": true,
+					"legendFormat": "rustpbx",
+					"refId": "G"
 				},
 				{
 					"expr": "min(kube_deployment_status_replicas_ready{namespace=\"monitoring\", deployment=\"sflow-rt\"}) >= bool 1",

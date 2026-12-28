@@ -36,7 +36,7 @@
           netbird = render ./k8s/netbird.nix;
           caddy = render ./k8s/caddy.nix;
           envoy-gateway = render ./k8s/envoy-gateway.nix;
-          mikopbx = render ./k8s/mikopbx.nix;
+          rustpbx = render ./k8s/rustpbx.nix;
           snmp-exporter = render ./k8s/snmp-exporter.nix;
           sflow-rt = render ./k8s/sflow-rt.nix;
           deadman = render ./k8s/deadman.nix;
