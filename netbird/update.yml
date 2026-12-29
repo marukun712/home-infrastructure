@@ -1,0 +1,17 @@
+# https://docs.netbird.io/selfhosted/selfhosted-guide#upgrade
+- name: Update NetBird
+  hosts: netbird
+  become: true
+
+  tasks:
+    - name: Pull latest images
+      ansible.builtin.command: docker compose pull
+      args:
+        chdir: "{{ netbird_dir }}"
+      changed_when: true
+
+    - name: Recreate containers
+      ansible.builtin.command: docker compose up -d --force-recreate
+      args:
+        chdir: "{{ netbird_dir }}"
+      changed_when: true
