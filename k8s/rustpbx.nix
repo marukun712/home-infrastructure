@@ -39,6 +39,7 @@
       addr = "10.10.0.2"
       udp_port = 5060
       tcp_port = 5060
+      realms = ["sip.maril.blue"]
       modules = ["acl", "auth", "registrar", "call"]
       addons = []
       media_proxy = "all"

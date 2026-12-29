@@ -189,7 +189,7 @@ kubernetes.resources.httproutes.<name> = {
 | NetBird 管理画面 | https://netbird.maril.blue                             | -                 | -           |
 | Uptime Kuma      | https://status.maril.blue                              | uptime-kuma       | uptime-kuma |
 | Uptime Kuma (LL) | https://ll-status.maril.blue                           | ll-uptime-kuma    | uptime-kuma |
-| RustPBX          | http://rustpbx.rustpbx.syakechan.internal/console      | rustpbx           | rustpbx     |
+| RustPBX          | http://rustpbx.rustpbx.syakechan.internal/console/     | rustpbx           | rustpbx     |
 | nijiiro          | https://nijiiro.maril.blue                             | nijiiro           | nijiiro     |
 
 NetBird公開を増やすときはそのサービスのファイルにNetworkResourceを追加する
