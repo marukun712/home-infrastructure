@@ -9,6 +9,7 @@ routes:
 apiVersion: v1alpha1
 kind: WireguardConfig
 name: wg0
+mtu: 1280
 privateKey: PUT_CLUSTER_PRIVATE_KEY_HERE
 addresses:
   - address: 10.10.0.2/24

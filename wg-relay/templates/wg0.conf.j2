@@ -1,6 +1,7 @@
 [Interface]
 Address = {{ wg_server_address }}
 ListenPort = {{ wg_port }}
+MTU = 1280
 PrivateKey = {{ wg_private_key.content | b64decode | trim }}
 
 [Peer]
